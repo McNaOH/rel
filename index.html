@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-F/n+zgpkaHv51DPs6bUPCqN/TNJiuItiouKOtqJLwks=' 'sha256-+Mgsq9ZoD8V18+PDhBzWr9U7E4FaidUKfbuf5ypnRoE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-F/n+zgpkaHv51DPs6bUPCqN/TNJiuItiouKOtqJLwks=' 'sha256-eoBus6YPifWEPajLDwoPMux+0nNS66U0IVUJyhfRC6s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1769,7 +1769,7 @@ a.win:active{transform:scale(.98)}
 .xsnow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
 @media(max-width:760px){.xgreet{font-size:.8rem!important;max-width:calc(100% - 120px);padding:5px 11px!important}}
 .xgreet{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem;margin:0 0 14px}
-.xfoot{text-align:center;font-weight:600;margin:0;padding:14px 20px;background:linear-gradient(90deg,#1E5C33,#800020,#1E5C33);color:#fff}
+.xfoot{font-weight:600;font-size:.92rem;margin:14px 0 0;max-width:24em;color:#F3C443}
 .xsec{position:relative;overflow:hidden;padding:56px 0;background:radial-gradient(ellipse at top,#16452A 0%,#0F2E1D 60%,#0B2216 100%);color:#fff}
 .xsec::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff22 1px,transparent 1.5px);background-size:22px 22px;pointer-events:none}
 .xsec .wrap{position:relative}
@@ -7786,7 +7786,7 @@ if(nav&&!nav.querySelector(".xlights")){const l=document.createElement("div");l.
 const kick=document.querySelector(".hero2 .kicker");
 if(kick&&!document.querySelector(".xgreet")){const g=document.createElement("p");g.className="xgreet rv-hero";
  g.textContent=newYear?"🥂 Happy New Year from the REL board":xday?"🎅 Merry Christmas from the REL board!":"🎄 Season's greetings from the REL board";kick.before(g)}
-const foot=document.querySelector("footer");if(foot&&!foot.querySelector(".xfoot")){const f=document.createElement("p");f.className="xfoot";f.textContent="🎄 Happy holidays from all of us at REL. See you in "+(seasonYear+1)+"!";foot.prepend(f)}
+const foot=document.querySelector("footer .foot > div");if(foot&&!foot.querySelector(".xfoot")){const f=document.createElement("p");f.className="xfoot";f.textContent="🎄 Happy holidays from all of us at REL. See you in "+(seasonYear+1)+"!";foot.appendChild(f)}
 /* ---- 4. snow ---- */
 let snowOn=true;try{snowOn=localStorage.getItem("rel-snow")!=="off"}catch(e){}
 const cv=document.createElement("canvas");cv.className="xsnow";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
