@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-F/n+zgpkaHv51DPs6bUPCqN/TNJiuItiouKOtqJLwks=' 'sha256-eoBus6YPifWEPajLDwoPMux+0nNS66U0IVUJyhfRC6s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-SaMSw4Cwq0xdcmXF/wlAedkSpriE6AGmtjjjZ2wY/N4=' 'sha256-eoBus6YPifWEPajLDwoPMux+0nNS66U0IVUJyhfRC6s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1733,28 +1733,46 @@ a.win:active{transform:scale(.98)}
 
 /* ===== Fermi Frenzy (game of the month) ===== */
 .fermi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px;max-width:640px;margin:0 auto;box-shadow:0 14px 40px rgba(128,0,32,.08)}
-.fz-intro,.fz-end{text-align:center}.fz-intro .rules{text-align:left;margin:14px 0 18px}.fz-intro .row,.fz-res .row{justify-content:center}
-.fz-emoji{font-size:2.6rem;line-height:1;margin-bottom:8px}.fz-intro h3{margin:4px 0 12px}.fermi .btn.fz-sec{background:#fff;color:var(--brand-ink);border:2px solid var(--fill);box-shadow:none}.fermi .btn.fz-sec:hover,.fermi .btn.fz-sec:focus-visible{background:var(--tint);color:var(--brand-ink)}
-.fz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.fz-dots{display:flex;gap:6px}.fz-dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.fz-dots i.on{background:#D9921A}.fz-dots i.done{background:var(--fill)}
-.fz-score{color:var(--brand-ink);font-size:1.05rem}
-.fz-time{height:6px;border-radius:3px;background:var(--tint);overflow:hidden;margin-bottom:16px}.fz-time i{display:block;height:100%;width:100%;background:#1E7A3C;transition:width .2s linear}.fz-time i.low{background:#D7263D}
-.fz-k{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
-.fz-q{font-size:1.5rem;line-height:1.2;margin:0 0 10px}
-.fz-hintb{font-size:.92rem}.fz-hint{background:#FFF8E6;border-left:3px solid #D9921A;padding:8px 12px;border-radius:8px;font-size:.95rem;margin:6px 0 0}
-.fz-build{margin:14px 0;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}.fz-build summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
-.fz-row{display:grid;grid-template-columns:56px 1fr 1.4fr;gap:6px;margin:8px 0}.fz-row select,.fz-row input,.fz-first{font:inherit;font-size:.95rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
-.fz-first{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;background:var(--alt)}
-.fz-lab{display:block;font-weight:600;margin:12px 0 6px}
-.fz-inrow{display:flex;gap:8px}.fz-inrow input{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px}.fz-inrow input:focus{border-color:var(--fill);outline:none}
-.fz-prev{margin:6px 0 0}
-.fz-res{text-align:center}.fz-verdict{font-size:1.3rem;font-weight:700;margin:6px 0 0}.fz-pts{display:block;font-size:2.6rem;color:var(--brand-ink);line-height:1.1;margin-bottom:12px}
-.fz-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}.fz-cmp div{background:var(--alt);border-radius:12px;padding:10px}.fz-cmp b{display:block;font-size:1.2rem}
-.fz-steps{background:var(--tint);border-radius:14px;padding:14px;margin:6px 0 16px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.fz-steps span{background:#fff;border-radius:10px;padding:7px 12px;font-size:.95rem;box-shadow:0 2px 6px rgba(0,0,0,.05)}.fz-steps i{font-style:normal;color:var(--brand-ink);font-weight:700}
-.fz-big{display:block;font-size:3.4rem;color:var(--brand-ink);line-height:1}.fz-big small{font-size:1.2rem;color:var(--muted)}.fz-end h3{margin:8px 0}
-@media(max-width:520px){.fermi{padding:18px 14px}.fz-q{font-size:1.3rem}.fz-row{grid-template-columns:48px 1fr}.fz-row .fz-w{grid-column:1/-1}.fz-inrow{flex-direction:column}}
+.fm-intro,.fm-end{text-align:center}.fm-intro .rules{text-align:left;margin:14px 0 18px}.fm-intro .row,.fm-res .row{justify-content:center}
+.fm-emoji{font-size:2.6rem;line-height:1;margin-bottom:8px}.fm-intro h3{margin:4px 0 12px}.fermi .btn.fm-sec{background:#fff;color:var(--brand-ink);border:2px solid var(--fill);box-shadow:none}.fermi .btn.fm-sec:hover,.fermi .btn.fm-sec:focus-visible{background:var(--tint);color:var(--brand-ink)}
+.fm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.fm-dots{display:flex;gap:6px}.fm-dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.fm-dots i.on{background:#D9921A}.fm-dots i.done{background:var(--fill)}
+.fm-score{color:var(--brand-ink);font-size:1.05rem}
+.fm-time{height:6px;border-radius:3px;background:var(--tint);overflow:hidden;margin-bottom:16px}.fm-time i{display:block;height:100%;width:100%;background:#1E7A3C;transition:width .2s linear}.fm-time i.low{background:#D7263D}
+.fm-k{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+.fm-q{font-size:1.5rem;line-height:1.2;margin:0 0 10px}
+.fm-hintb{font-size:.92rem}.fm-hint{background:#FFF8E6;border-left:3px solid #D9921A;padding:8px 12px;border-radius:8px;font-size:.95rem;margin:6px 0 0}
+.fm-build{margin:14px 0;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}.fm-build summary{cursor:pointer;font-weight:600;color:var(--brand-ink)}
+.fm-row{display:grid;grid-template-columns:56px 1fr 1.4fr;gap:6px;margin:8px 0}.fm-row select,.fm-row input,.fm-first{font:inherit;font-size:.95rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+.fm-first{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;background:var(--alt)}
+.fm-lab{display:block;font-weight:600;margin:12px 0 6px}
+.fm-inrow{display:flex;gap:8px}.fm-inrow input{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px}.fm-inrow input:focus{border-color:var(--fill);outline:none}
+.fm-prev{margin:6px 0 0}
+.fm-res{text-align:center}.fm-verdict{font-size:1.3rem;font-weight:700;margin:6px 0 0}.fm-pts{display:block;font-size:2.6rem;color:var(--brand-ink);line-height:1.1;margin-bottom:12px}
+.fm-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}.fm-cmp div{background:var(--alt);border-radius:12px;padding:10px}.fm-cmp b{display:block;font-size:1.2rem}
+.fm-steps{background:var(--tint);border-radius:14px;padding:14px;margin:6px 0 16px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fm-steps span{background:#fff;border-radius:10px;padding:7px 12px;font-size:.95rem;box-shadow:0 2px 6px rgba(0,0,0,.05)}.fm-steps i{font-style:normal;color:var(--brand-ink);font-weight:700}
+.fm-big{display:block;font-size:3.4rem;color:var(--brand-ink);line-height:1}.fm-big small{font-size:1.2rem;color:var(--muted)}.fm-end h3{margin:8px 0}
+@media(max-width:520px){.fermi{padding:18px 14px}.fm-q{font-size:1.3rem}.fm-row{grid-template-columns:48px 1fr}.fm-row .fm-w{grid-column:1/-1}.fm-inrow{flex-direction:column}}
 
+
+.fm-bt{display:flex;gap:6px;margin:0 0 10px}.fm-bt button{font:inherit;font-weight:600;font-size:.92rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}.fm-bt button[aria-selected="true"]{background:var(--fill);color:#fff;border-color:var(--fill)}
+.fm-tabs{margin-top:6px}.fm-tabs button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--alt);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;padding:0;color:var(--ink)}.fm-tabs button.on{border:2px solid var(--fill);background:#fff}
+.fm-score small{font-size:.8rem;color:var(--muted)}
+.fm-unit{display:inline-block;background:#EEF7F0;border:1px solid #CBE6D3;color:#14532D;border-radius:10px;padding:6px 12px;margin:0 0 10px;font-size:.95rem}
+.fm-chain{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0 10px;background:var(--alt)}
+.fm-chead{display:grid;grid-template-columns:52px .8fr 1.3fr 26px;gap:6px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}.fm-chead span:first-child{grid-column:2}
+.fermi .fm-row{grid-template-columns:52px .8fr 1.3fr 26px!important;align-items:center}.fermi .fm-row .fm-u{grid-column:auto!important}
+.fermi .fm-row select{-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;font-weight:700;font-size:1.1rem;padding:8px 0;color:var(--brand-ink)}
+.fm-del{border:0;background:none;font-size:1.4rem;line-height:1;color:var(--muted);cursor:pointer;padding:0}
+.fm-out{border-radius:14px;padding:12px 14px;margin:0 0 14px;background:var(--alt);text-align:center}.fm-out .fm-val{display:block;font-size:1.15rem}.fm-out span{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+.fm-out.good{background:#EEF7F0;border:1px solid #CBE6D3}.fm-out.good span{color:#14532D}.fm-out.bad{background:#FFF6E8;border:1px solid #F3D9A8}
+.fermi .btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.fm-how{text-align:left;margin:14px 0 16px;counter-reset:fh}.fm-how p{position:relative;padding-left:34px;margin:0 0 10px}.fm-how p::before{counter-increment:fh;content:counter(fh);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--fill);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}.fm-how code{background:var(--tint);padding:1px 6px;border-radius:6px;font-size:.9em}
+.fm-ex{background:var(--alt);border-radius:14px;padding:12px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.fm-ex .fm-k{width:100%;text-align:center}.fm-ex span{background:#fff;border-radius:8px;padding:5px 9px;font-size:.9rem}.fm-ex span.ok{background:#EEF7F0}.fm-ex i{font-style:normal;font-weight:700;color:var(--brand-ink)}
+.fm-steps.mine{background:#F3F0FA}.fm-mc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}.fm-mc i{font-style:normal;font-weight:700;color:var(--brand-ink)}
+.fm-sqs{font-size:1.8rem;letter-spacing:4px;margin:6px 0}.fm-next{font-size:.95rem;color:var(--muted)}.fm-next b{color:var(--brand-ink);font-variant-numeric:tabular-nums}
+@media(max-width:520px){.fermi .fm-row{grid-template-columns:44px .8fr 1.3fr 22px!important}.fm-chead{grid-template-columns:44px .8fr 1.3fr 22px}.fermi .fm-row input{font-size:16px}}
 /* ===== Christmas season ===== */
 #xmasSec[hidden]{display:none!important}
 .xmas .brand img.xl{height:52px;margin-top:-14px}
@@ -1834,7 +1852,7 @@ a.win:active{transform:scale(.98)}
 <section class="xsec" id="xmasSec" hidden aria-labelledby="advT"><div class="wrap">
 <div class="xsec-head"><div><p class="xk">&#127876; The REL Advent Calendar</p><h2 id="advT">24 doors. 24 founder stories.</h2><p>One door opens every day until Christmas Eve. Behind each one: a true business story from Christmas and the lesson founders can take from it.</p></div><div class="xcd" id="xcd" role="timer" aria-label="Countdown to Christmas"></div></div>
 <div class="adv-grid" id="advGrid"></div>
-<div class="adv-foot"><p id="advNote"></p><div class="row" style="gap:8px"><a class="xbtn xbtn-play" href="#/play/unicorn">&#129518; Play Fermi Frenzy</a><button type="button" class="xbtn" id="snowBtn" aria-pressed="true">&#10052;&#65039; Snow: on</button></div></div>
+<div class="adv-foot"><p id="advNote"></p><div class="row" style="gap:8px"><a class="xbtn xbtn-play" href="#/play/unicorn">&#129518; Play Daily Fermi</a><button type="button" class="xbtn" id="snowBtn" aria-pressed="true">&#10052;&#65039; Snow: on</button></div></div>
 </div></section>
 <div class="adv-pop" id="advPop" role="dialog" aria-modal="false" aria-label="Advent calendar door" hidden></div>
 <section class="mission-band"><div class="wrap"><img class="mb-mark" data-logo="burg" alt="" aria-hidden="true"><p class="mb-text rv">Empowering Youth</p></div></section>
@@ -2061,7 +2079,7 @@ a.win:active{transform:scale(.98)}
 <div class="g2-top" id="gDiveEBoard" hidden><h3>Endless Dive records</h3><table class="lb"><tbody></tbody></table></div>
 </div>
 </div>
-</div><div class="pane" data-pane="unicorn" data-label="&#9733; Game of the month"><div class="gom" id="gomBanner"><span class="gom-tag">Game of the month</span><h3 class="gom-name" id="gomName">Flappy Founder</h3><p class="gom-sub" id="gomSub">A new game takes this spot every month. The ranking starts again on the 1st.</p></div><div class="g2-top gom-board"><h3 id="fermiTopH">This month&#39;s high scores</h3><table class="lb"><tbody id="fermiTop"><tr><td class="muted">Loading...</td></tr></tbody></table></div>
+</div><div class="pane" data-pane="unicorn" data-label="&#9733; Game of the month"><div class="gom" id="gomBanner"><span class="gom-tag">Game of the month</span><h3 class="gom-name" id="gomName">Flappy Founder</h3><p class="gom-sub" id="gomSub">A new game takes this spot every month. The ranking starts again on the 1st.</p></div><div class="g2-top gom-board"><div class="fm-bt" role="tablist" aria-label="Fermi ranking"><button type="button" role="tab" data-fboard="day" aria-selected="true">Today</button><button type="button" role="tab" data-fboard="month" aria-selected="false" id="fermiTabM">This month</button></div><table class="lb"><tbody id="fermiTop"><tr><td class="muted">Loading...</td></tr></tbody></table></div>
 <div class="fermi" id="fermi" aria-live="polite"></div>
 </div></div></section></div>
 <div class="pg" data-pg="community" hidden><section id="community" class="sec"><div class="wrap"><div class="sec-head"><h2>Community</h2><p>REL grows through the people around it. Here is how the network looks and how you can take part.</p></div><div class="pane" data-pane="network" data-label="Network"><div class="grid2">
@@ -6959,101 +6977,153 @@ function relGate(board,game,onData){if(!board||!onData)return;if(board.parentNod
    catch(err){b.disabled=false;b.textContent="▶ Start";toast(typeof errText==="function"?errText(err):"Could not start. Try again.")}})};
  run(0)}
 (function(){
-/* ---------- Game of the month: Fermi Frenzy (Christmas edition) ---------- */
+/* ---------- Game of the month: Daily Fermi (Christmas edition) ---------- */
 /* ===== GAME OF THE MONTH =====
    Fixed games stay forever. One game changes every month.
    To change it: build the new game in the "unicorn" pane, then update GOM below (key = short id, letters/numbers only).
-   Fermi questions live in the fermi_bank table (Supabase). Add rows there to add questions. */
-const GOM={key:"fermi",name:"Fermi Frenzy",month:"2026-12",blurb:"Estimate the impossible, like a consultant. 5 questions, 60 seconds each, up to 1,000 points."};
+   Daily Fermi: 3 new questions every day, the same for everyone. Questions live in the fermi_bank table (Supabase);
+   tunit is the unit the answer must be in. Add rows there to add questions. */
+const GOM={key:"fermi",name:"Daily Fermi",month:"2026-12",blurb:"3 new estimation questions every day. Chain your assumptions, make the units work, and land in the right order of magnitude. Your points add up all month."};
 const GOM_NOW=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Beirut",year:"numeric",month:"2-digit"}).format(new Date()).slice(0,7)}catch(e){return new Date().toISOString().slice(0,7)}})();const GOM_MONTH=GOM_NOW>GOM.month?GOM_NOW:GOM.month;
 const GOM_BOARD=GOM.key+"-"+GOM_MONTH;
-(function(){const n=$("#gomName"),sb=$("#gomSub");if(!n)return;const mName=new Date(GOM_MONTH+"-15T12:00:00Z").toLocaleString("en-US",{month:"long",timeZone:"UTC"});
+const GOM_MNAME=new Date(GOM_MONTH+"-15T12:00:00Z").toLocaleString("en-US",{month:"long",timeZone:"UTC"});
+(function(){const n=$("#gomName"),sb=$("#gomSub");if(!n)return;
  const [y,m]=GOM_MONTH.split("-").map(Number),end=Date.UTC(y,m,1)-3*3600e3,days=Math.max(1,Math.ceil((end-Date.now())/864e5));
- n.textContent=mName+": "+GOM.name+(m===12?" 🎄":"");const th=$("#fermiTopH");if(th)th.textContent=mName+" high scores";sb.textContent=GOM.blurb+" "+days+(days===1?" day":" days")+" left this month. A new game takes this spot on the 1st, and the ranking starts again."})();
+ n.textContent=GOM_MNAME+": "+GOM.name+(m===12?" 🎄":"");const mb=$("#fermiTabM");if(mb)mb.textContent=GOM_MNAME;sb.textContent=GOM.blurb+" "+days+(days===1?" day":" days")+" left this month. A new game takes this spot on the 1st, and the ranking starts again."})();
 const box=$("#fermi");if(box){
- const PRACTICE=[
-  {q:"How many piano tuners work in Greater Beirut?",unit:"piano tuners",hint:"Pianos in the city → tunings per year → tunings one tuner can do.",answer:25,steps:"About 2.4 million people → about 1 piano per 100 people = 24,000 pianos → tuned about once a year → a tuner does 4 a day × 250 days = 1,000 a year → ≈ 25 tuners."},
-  {q:"How many golf balls fit inside a school bus?",unit:"golf balls",hint:"Bus volume (minus seats) × packing ÷ ball volume.",answer:7e5,steps:"Bus inside ≈ 10 m × 2.5 m × 2 m = 50 m³, minus seats ≈ 40 m³ → balls fill about 64% of the space → a golf ball is about 36 cm³ → 40 million cm³ × 0.64 ÷ 36 ≈ 700,000 balls."},
-  {q:"How many grains of rice are in a 1 kg bag?",unit:"grains",hint:"1 kg ÷ the weight of one grain.",answer:4e4,steps:"One grain weighs about 0.025 g → 1,000 g ÷ 0.025 g ≈ 40,000 grains."}];
- const TL=60;let G=null,tmr=null;
- const fmtN=v=>{if(!isFinite(v))return"?";const a=Math.abs(v),u=[[1e12," trillion"],[1e9," billion"],[1e6," million"],[1e3,""]];
-  for(const [d,w] of u)if(a>=d&&w)return(+(v/d).toPrecision(3)).toLocaleString("en-US")+w;return(+v.toPrecision(4)).toLocaleString("en-US")};
- const parseN=s=>{s=String(s||"").toLowerCase().replace(/,/g,"").replace(/\s+/g," ").trim();if(!s)return NaN;
-  const m=/^(-?\d*\.?\d+(?:e[+-]?\d+)?)\s*(k|thousand|m|mn|mio|million|b|bn|billion|t|tn|trillion)?$/.exec(s);if(!m)return NaN;
-  const mul={k:1e3,thousand:1e3,m:1e6,mn:1e6,mio:1e6,million:1e6,b:1e9,bn:1e9,billion:1e9,t:1e12,tn:1e12,trillion:1e12}[m[2]]||1;return parseFloat(m[1])*mul};
+ /* ---- numbers ---- */
+ const fmtN=v=>{if(!isFinite(v))return"?";const a=Math.abs(v);if(a>=1e15||(a>0&&a<1e-3))return v.toExponential(1).replace("e+"," × 10^").replace("e-"," × 10^-");
+  const u=[[1e12," trillion"],[1e9," billion"],[1e6," million"]];for(const [d,w] of u)if(a>=d)return(+(v/d).toPrecision(3)).toLocaleString("en-US")+w;return(+v.toPrecision(4)).toLocaleString("en-US")};
+ const parseN=s=>{s=String(s||"").toLowerCase().replace(/,/g,"").replace(/×\s*10\^/g,"e").replace(/x\s*10\^/g,"e").replace(/\s+/g," ").trim();if(!s)return NaN;
+  const fr=/^(-?\d*\.?\d+(?:e[+-]?\d+)?)\s*\/\s*(\d*\.?\d+(?:e[+-]?\d+)?)$/.exec(s);if(fr)return parseFloat(fr[1])/parseFloat(fr[2]);
+  const m=/^(-?\d*\.?\d+(?:e[+-]?\d+)?)\s*(k|thousand|m|mn|mio|million|b|bn|billion|t|tn|trillion|%)?$/.exec(s);if(!m)return NaN;
+  const mul={k:1e3,thousand:1e3,m:1e6,mn:1e6,mio:1e6,million:1e6,b:1e9,bn:1e9,billion:1e9,t:1e12,tn:1e12,trillion:1e12,"%":0.01}[m[2]]||1;return parseFloat(m[1])*mul};
+ /* ---- units: they cancel like fractions ---- */
+ const SYN={year:"year",years:"year",yr:"year",yrs:"year",y:"year",annum:"year",day:"day",days:"day",d:"day",night:"day",nights:"day",hour:"hour",hours:"hour",hr:"hour",hrs:"hour",h:"hour",minute:"minute",minutes:"minute",min:"minute",mins:"minute",second:"second",seconds:"second",sec:"second",secs:"second",s:"second",week:"week",weeks:"week",wk:"week",month:"month",months:"month",mo:"month",
+  kg:"kg",kgs:"kg",kilogram:"kg",kilograms:"kg",kilo:"kg",kilos:"kg",g:"g",gram:"g",grams:"g",gr:"g",mg:"mg",tonne:"tonne",tonnes:"tonne",ton:"tonne",tons:"tonne",litre:"litre",litres:"litre",liter:"litre",liters:"litre",l:"litre",lt:"litre",ml:"ml",
+  km:"km",kms:"km",kilometre:"km",kilometres:"km",kilometer:"km",kilometers:"km",m:"m",metre:"m",metres:"m",meter:"m",meters:"m",cm:"cm",mm:"mm",
+  people:"person",persons:"person",person:"person",ppl:"person",human:"person",humans:"person",inhabitant:"person",inhabitants:"person",resident:"person",residents:"person",
+  kid:"kid",kids:"kid",child:"kid",children:"kid",elves:"elf",reindeers:"reindeer",
+  usd:"$",dollar:"$",dollars:"$","$":"$",cal:"calorie",kcal:"calorie",calories:"calorie",
+  home:"household",homes:"household",house:"household",houses:"household",household:"household",households:"household",family:"household",families:"household",
+  manoushe:"man'oushe","man'oushe":"man'oushe",manouche:"man'oushe","man'ouche":"man'oushe",manakish:"man'oushe",manaeesh:"man'oushe","mana'eesh":"man'oushe",manousheh:"man'oushe"};
+ const NONE=new Set(["","-","x","×","time","times","share","ratio","fraction","percent","%","1","unit","units","each"]);
+ const sing=w=>{if(SYN[w])return SYN[w];if(/(ss|us|is)$/.test(w)||w.length<4)return w;if(/ies$/.test(w))return w.slice(0,-3)+"y";if(/(s|x|z|ch|sh)es$/.test(w))return w.slice(0,-2);if(/s$/.test(w))return w.slice(0,-1);return w};
+ const normTok=t=>{t=t.toLowerCase().replace(/[.]/g,"").replace(/\s+/g," ").trim();if(NONE.has(t))return null;if(SYN[t])return SYN[t];
+  if(/^(m|cm|km|mm)(\^?2|²)$/.test(t))return t.replace(/(\^?2|²)$/,"")+"²";if(/^(m|cm|km|mm)(\^?3|³)$/.test(t))return t.replace(/(\^?3|³)$/,"")+"³";
+  if(/^(sq|square) ?(m|metre|metres|meter|meters)$/.test(t))return"m²";if(/^(cubic) ?(m|metre|metres|meter|meters)$/.test(t)||t==="m3")return"m³";
+  const w=t.split(" ");w[w.length-1]=sing(w[w.length-1]);return w.join(" ")};
+ const parseU=str=>{const map={};let s=String(str||"").toLowerCase().replace(/\bper\b/g,"/").replace(/\bevery\b/g,"/").replace(/\ba\b/g,"");
+  const parts=s.split("/");parts.forEach((p,i)=>{p.split(/[*·×]/).forEach(raw=>{const t=normTok(raw);if(!t)return;
+   let base=t,pw=1;const mm=/^(m|cm|km|mm)([²³])$/.exec(t);if(mm){base=mm[1];pw=mm[2]==="²"?2:3}
+   map[base]=(map[base]||0)+(i===0?pw:-pw)})});return map};
+ const addU=(a,b,sign)=>{const o={...a};for(const k in b)o[k]=(o[k]||0)+sign*b[k];for(const k in o)if(!o[k])delete o[k];return o};
+ const showU=mp=>{const up=[],dn=[];const pw=(k,n)=>{if(/^(m|cm|km|mm)$/.test(k)&&n===2)return k+"²";if(/^(m|cm|km|mm)$/.test(k)&&n===3)return k+"³";return n>1?k+"^"+n:k};
+  for(const k in mp){if(mp[k]>0)up.push(pw(k,mp[k]));else if(mp[k]<0)dn.push(pw(k,-mp[k]))}return(up.length?up.join(" · "):"1")+(dn.length?" / "+dn.join(" · "):"")};
+ /* "ball" is accepted for "tennis ball": a short unit that is the last word of the target's unit */
+ const fitTo=(mp,tg)=>{const o={};for(const k in mp){let key=k;if(!(k in tg)){const hit=Object.keys(tg).find(t=>t.endsWith(" "+k));if(hit)key=hit}o[key]=(o[key]||0)+mp[k]}for(const k in o)if(!o[k])delete o[k];return o};
+ const sameU=(a,b)=>{const ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(k=>a[k]===b[k])};
+ const prettyT=t=>t.split("/").map(x=>x.trim()).join(" per ");
+ /* ---- scoring colours ---- */
+ const sq=p=>p>=90?"🟩":p>=70?"🟨":p>=30?"🟧":"🟥";
+ const verdict=p=>p>=90?"🎯 Bullseye!":p>=70?"🔥 Very close":p>=30?"👍 Right ballpark":p>0?"🤔 Same planet":"❄️ Way off";
  const off=(g,a)=>{const r=g/a;return r>=1?r:1/r};
- const verdict=p=>p>=180?"🎯 Bullseye!":p>=140?"🔥 Very close":p>=90?"👍 Right ballpark":p>0?"🤔 Same planet":"❄️ Way off";
- const title=t=>t>=850?["🎅","Santa's Chief Strategy Officer"]:t>=700?["💼","MBB Partner"]:t>=550?["📊","Senior Consultant"]:t>=400?["🧮","Business Analyst"]:t>=200?["🧝","Elf Intern"]:["☃️","Snowman (still learning)"];
- function stopT(){clearInterval(tmr);tmr=null}
- function intro(){stopT();G=null;const mem=typeof ST!=="undefined"&&ST.member;
-  box.innerHTML=`<div class="fz-intro"><div class="fz-emoji" aria-hidden="true">🎄🧮🎅</div><h3>Fermi Frenzy</h3>
-  <p>How many presents does Santa deliver? Nobody knows the exact answer, and that is the point. McKinsey, BCG and Bain ask these in interviews to see how you think.</p>
-  <ul class="rules"><li>Break the question into <b>assumptions</b>, multiply them, and guess.</li><li>Use the <b>assumption builder</b> to chain your numbers. Type <b>30k</b>, <b>2.5m</b> or <b>1.2 billion</b>.</li><li>You get up to 200 points per question. The closer you are (in orders of magnitude), the more you get. 10 times off scores 0.</li><li>After each answer you see how a consultant would break it down.</li><li>5 questions, 60 seconds each. Play as much as you want. Your best score counts.</li></ul>
-  <div class="row"><button type="button" class="btn primary" id="fzGo">${mem?"▶ Start":"▶ Practice round"}</button></div>
-  ${mem?"":'<p class="muted small" style="margin-top:12px">Practice round with 3 questions. <a href="#join" data-goto="member">Log in as a member</a> to play the real 5 and get on the ranking.</p>'}</div>`;
-  $("#fzGo").addEventListener("click",start)}
- async function start(){const b=$("#fzGo");const mem=typeof ST!=="undefined"&&ST.member;
-  if(mem&&SB){b.disabled=true;b.textContent="Loading...";try{const {data,error}=await SB.rpc("fermi_start");if(error)throw error;if(!data||!data.run)throw new Error("Could not start.");
-    G={live:true,run:data.run,n:data.n,i:0,total:0,q:data.next,log:[]}}catch(e){b.disabled=false;b.textContent="▶ Start";toast(typeof errText==="function"?errText(e):"Could not start. Try again.");return}}
-  else{const qs=PRACTICE.slice();G={live:false,n:qs.length,i:0,total:0,qs,q:qs[0],log:[]}}
-  ask()}
- function ask(){const q=G.q;let left=TL;
-  box.innerHTML=`<div class="fz-top"><div class="fz-dots">${Array.from({length:G.n},(_,k)=>`<i class="${k<G.i?"done":k===G.i?"on":""}"></i>`).join("")}</div><b class="fz-score">${G.total} pts</b></div>
-  <div class="fz-time"><i id="fzBar"></i></div>
-  <p class="fz-k">Question ${G.i+1} of ${G.n}</p><h3 class="fz-q">${esc(q.q)}</h3>
-  <button type="button" class="idlink fz-hintb" id="fzHintB">💡 Need a start?</button><p class="fz-hint" id="fzHint" hidden>${esc(q.hint)}</p>
-  <details class="fz-build"><summary>🧱 Assumption builder</summary><div id="fzRows"></div><div class="row"><button type="button" class="btn sm fz-sec" id="fzAdd">+ Add assumption</button><button type="button" class="btn sm fz-sec" id="fzUse">Use = <span id="fzProd">?</span></button></div></details>
-  <label class="fz-lab" for="fzIn">Your estimate (${esc(q.unit)})</label>
-  <div class="fz-inrow"><input id="fzIn" inputmode="decimal" autocomplete="off" placeholder="e.g. 30k, 2.5m, 1.2 billion"><button type="button" class="btn primary" id="fzSend">Lock it in</button></div>
-  <p class="muted small fz-prev" id="fzPrev">&nbsp;</p>`;
-  const inp=$("#fzIn"),prev=$("#fzPrev"),rows=$("#fzRows");
-  inp.addEventListener("input",()=>{const v=parseN(inp.value);prev.textContent=inp.value?(isFinite(v)&&v>0?"= "+fmtN(v)+" "+q.unit:"Type a number like 30k or 2.5m"):" "});
-  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();send()}});
-  $("#fzHintB").addEventListener("click",e=>{$("#fzHint").hidden=false;e.target.hidden=true});
-  const addRow=(op)=>{const r=document.createElement("div");r.className="fz-row";r.innerHTML=`<select aria-label="Operation"><option value="*">×</option><option value="/">÷</option></select><input class="fz-n" inputmode="decimal" placeholder="number" aria-label="Number"><input class="fz-w" placeholder="what is it? (e.g. households)" aria-label="What this number is">`;
-   if(!rows.children.length){r.querySelector("select").outerHTML='<span class="fz-first">Start</span>'}else if(op)r.querySelector("select").value=op;rows.appendChild(r);r.querySelectorAll("input,select").forEach(x=>x.addEventListener("input",prod));r.querySelector(".fz-n").focus()};
-  const prod=()=>{let v=null;rows.querySelectorAll(".fz-row").forEach(r=>{const n=parseN(r.querySelector(".fz-n").value);if(!isFinite(n))return;const s=r.querySelector("select");v=v===null?n:(s&&s.value==="/"?v/n:v*n)});$("#fzProd").textContent=v===null?"?":fmtN(v);return v};
-  addRow();addRow();
-  $("#fzAdd").addEventListener("click",()=>addRow());
-  $("#fzUse").addEventListener("click",()=>{const v=prod();if(v&&isFinite(v)&&v>0){inp.value=String(+v.toPrecision(4));inp.dispatchEvent(new Event("input"));inp.focus()}else toast("Add your numbers first.")});
-  $("#fzSend").addEventListener("click",send);
-  const bar=$("#fzBar");stopT();const t0=Date.now();
-  tmr=setInterval(()=>{left=TL-(Date.now()-t0)/1000;bar.style.width=Math.max(0,left/TL*100)+"%";bar.classList.toggle("low",left<15);if(left<=0){stopT();send(true)}},200);
-  setTimeout(()=>inp.focus({preventScroll:true}),50)}
- let busy=false;
- async function send(timeUp){if(busy)return;const q=G.q,v=parseN($("#fzIn")&&$("#fzIn").value);
-  if(!timeUp&&!(isFinite(v)&&v>0)){toast("Type a number first, like 30k or 2.5m.");return}
-  busy=true;stopT();const btn=$("#fzSend");if(btn){btn.disabled=true;btn.textContent="Checking..."}
-  let r;
-  try{if(G.live){const {data,error}=await SB.rpc("fermi_answer",{p_run:G.run,p_guess:(isFinite(v)&&v>0)?v:null});if(error)throw error;r=data}
-   else{const a=q.answer;const p=(isFinite(v)&&v>0&&!timeUp)?Math.max(0,Math.round(200*(1-Math.abs(Math.log10(v/a))))):0;G.total+=p;const ni=G.i+1;
-    r={pts:p,answer:a,unit:q.unit,steps:q.steps,total:G.total,i:ni,n:G.n,done:ni>=G.n,next:ni<G.n?G.qs[ni]:null,late:!!timeUp}}}
-  catch(e){busy=false;if(btn){btn.disabled=false;btn.textContent="Lock it in"}toast(typeof errText==="function"?errText(e):"Could not check. Try again.");if(!timeUp)return;else return}
-  busy=false;G.total=r.total;G.i=r.i;G.q=r.next;G.log.push(r.pts);
-  const has=isFinite(v)&&v>0&&!r.late;
-  box.innerHTML=`<div class="fz-top"><div class="fz-dots">${Array.from({length:G.n},(_,k)=>`<i class="${k<G.i?"done":""}"></i>`).join("")}</div><b class="fz-score">${G.total} pts</b></div>
-  <div class="fz-res"><p class="fz-verdict">${r.late?"⏰ Time's up":verdict(r.pts)}</p><b class="fz-pts">+${r.pts}</b>
-  <div class="fz-cmp"><div><span class="muted small">You said</span><b>${has?esc(fmtN(v)):"–"}</b></div><div><span class="muted small">Our estimate</span><b>${esc(fmtN(Number(r.answer)))}</b></div></div>
-  <p class="muted small" style="margin:0 0 14px">${has?(off(v,Number(r.answer))<1.15?"Almost exactly right.":"You were "+(v>r.answer?"too high":"too low")+" by ×"+(+off(v,Number(r.answer)).toPrecision(2))+"."):"No answer this time."}</p>
-  <div class="fz-steps"><p class="fz-k">How a consultant breaks it down</p>${String(r.steps).split(" → ").map(s=>`<span>${esc(s)}</span>`).join('<i aria-hidden="true">↓</i>')}</div>
-  <div class="row"><button type="button" class="btn primary" id="fzNext">${r.done?"See my score":"Next question →"}</button></div></div>`;
-  if(r.pts>=180&&typeof confettiBurst==="function"){const b=box.getBoundingClientRect();confettiBurst(b.left+b.width/2,b.top+80)}
-  $("#fzNext").addEventListener("click",()=>{if(r.done)finish();else{if(G.live&&G.q)G.q=r.next;else if(!G.live)G.q=G.qs[G.i];ask()}});$("#fzNext").focus({preventScroll:true})}
- function finish(){const [em,tt]=title(G.n===5?G.total:Math.round(G.total*5/G.n));
-  box.innerHTML=`<div class="fz-end"><div class="fz-emoji" aria-hidden="true">${em}</div><p class="fz-k">${G.live?"Final score":"Practice score"}</p><b class="fz-big">${G.total}<small> / ${G.n*200}</small></b><h3>${esc(tt)}</h3>
-  <p class="muted">${G.log.map(p=>p>=180?"🎯":p>=140?"🟢":p>=90?"🟡":p>0?"🟠":"❄️").join(" ")}</p>
-  ${G.live?(G.total>0?'<p class="small">Saved. Only your best score this month counts on the ranking.</p>':""):'<p class="small"><a href="#join" data-goto="member">Log in as a member</a> to play the real round and get on the ranking.</p>'}
-  <div class="row" style="justify-content:center"><button type="button" class="btn primary" id="fzAgain">Play again</button><button type="button" class="btn fz-sec" id="fzShare">Copy my result</button></div></div>`;
-  if(G.total>=G.n*120&&typeof confettiBurst==="function"){const b=box.getBoundingClientRect();confettiBurst(b.left+b.width/2,b.top+60)}
-  $("#fzAgain").addEventListener("click",intro);
-  $("#fzShare").addEventListener("click",()=>{const t=`🎄 REL Fermi Frenzy: ${G.total}/${G.n*200}, ${tt} ${em}\n${G.log.map(p=>p>=180?"🎯":p>=140?"🟢":p>=90?"🟡":p>0?"🟠":"❄️").join("")}\nCan you beat me? relulfg.com/#play`;
-   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied. Paste it anywhere."),()=>toast(t))});
-  if(G.live)loadTop()}
- async function loadTop(){const tb=$("#fermiTop");if(!tb||!SB)return;try{const {data,error}=await SB.rpc("arcade_board",{p_game:GOM_BOARD});if(error)throw error;
-  if(data&&data.length){const M=["🥇","🥈","🥉"],myN=(typeof ST!=="undefined"&&ST.member)?ST.member.rel_id:null;tb.innerHTML=data.map((r,i)=>`<tr${r.rel_id&&r.rel_id===myN?' class="lb-me"':""}><td class="n">${i<3?M[i]:i+1}</td><td><span class="lb-who">${avatar(r.full_name,r.photo_path,false,r.rel_id)}${esc(r.full_name)}${r.rel_id&&r.rel_id===myN?" (you)":""}</span></td><td class="p">${Number(r.best).toLocaleString("en-US")}</td></tr>`).join("")}else tb.innerHTML='<tr><td colspan="3" class="muted">No scores yet this month. Be the first.</td></tr>'}catch(e){tb.innerHTML='<tr><td colspan="3" class="muted">The high scores open soon.</td></tr>'}}
- intro();loadTop();
- /* re-draw the intro when someone logs in or out, so members see the real round */
- let wasMem=typeof ST!=="undefined"&&!!ST.member;setInterval(()=>{const m=typeof ST!=="undefined"&&!!ST.member;if(m!==wasMem){wasMem=m;if(!G)intro();loadTop()}},1500)}
+ let T=null,cur=0,busy=false;
+ const isMem=()=>typeof ST!=="undefined"&&!!ST.member;
+ function nextIn(){const n=new Date(),b=new Date(n.toLocaleString("en-US",{timeZone:"Asia/Beirut"}));const s=Math.max(0,Math.floor((24*3600-(b.getHours()*3600+b.getMinutes()*60+b.getSeconds()))));return String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+ const doneK=k=>T&&T.mine.find(x=>x.k===k);
+ const total=()=>T?T.mine.reduce((a,x)=>a+x.pts,0):0;
+ function head(){const d=T?new Date(T.day+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}):"";
+  return `<div class="fm-top"><div><p class="fm-k" style="margin:0">Daily Fermi · ${esc(d)}</p><div class="fm-dots fm-tabs">${[0,1,2].map(k=>{const m=doneK(k);return `<button type="button" data-fk="${k}" class="${k===cur?"on":""}" aria-label="Question ${k+1}">${m?sq(m.pts):k+1}</button>`}).join("")}</div></div><b class="fm-score">${total()} <small>/ 300</small></b></div>`}
+ async function load(){if(!isMem()){box.innerHTML=`<div class="fm-intro"><div class="fm-emoji" aria-hidden="true">🎄🧮🎅</div><h3>Daily Fermi</h3><p>Log in as a member to play today's 3 questions.</p><a class="btn primary" href="#join" data-goto="member">Join REL</a></div>`;return}
+  box.innerHTML='<p class="muted" style="text-align:center;margin:20px 0">Loading today&#39;s questions...</p>';
+  try{const {data,error}=await SB.rpc("fermi_today");if(error)throw error;if(!data)throw new Error("Log in as a member to play.");T=data;T.mine=T.mine||[]}
+  catch(e){box.innerHTML=`<p class="muted" style="text-align:center">${esc(typeof errText==="function"?errText(e):"Could not load today's questions.")}</p><div class="row" style="justify-content:center"><button type="button" class="btn primary" id="fmRetry">Try again</button></div>`;$("#fmRetry").addEventListener("click",load);return}
+  const first=[0,1,2].find(k=>!doneK(k));if(first===undefined){finish();return}
+  if(!localStorageGet("rel-fermi-howto")){howTo(first);return}
+  cur=first;ask()}
+ const localStorageGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+ function howTo(first){box.innerHTML=`<div class="fm-intro"><div class="fm-emoji" aria-hidden="true">🎄🧮🎅</div><h3>How to play Daily Fermi</h3>
+  <p>Nobody knows the exact answer. McKinsey, BCG and Bain ask these in interviews to see how you think.</p>
+  <div class="fm-how"><p><b>3 questions a day</b>, the same for everyone. New ones at midnight (Beirut time).</p>
+  <p><b>Build a chain of factors.</b> Each factor is a number <i>with a unit</i>, like <code>5.5m person</code>, <code>2 cup/person/day</code>.</p>
+  <p><b>Units cancel like fractions.</b> person × cup/person/day = <b>cup/day</b>. Your chain must end in the unit asked.</p>
+  <p><b>Score up to 100 per question.</b> Within 25% = 🟩, 2 times off = 🟨, 5 times off = 🟧, more = 🟥. 10 times off scores 0.</p>
+  <p>One try per question. Your points add up all month on the ${esc(GOM_MNAME)} ranking.</p></div>
+  <div class="fm-ex"><p class="fm-k">Example: cups of coffee Lebanon drinks per day</p><span>5.5m <b>person</b></span><i>×</i><span>0.7 <b>adult/person</b></span><i>×</i><span>2 <b>cup/adult/day</b></span><i>=</i><span class="ok">7.7 million <b>cup/day</b> ✅</span></div>
+  <div class="row"><button type="button" class="btn primary" id="fmGo">▶ Play today's questions</button></div></div>`;
+  $("#fmGo").addEventListener("click",()=>{try{localStorage.setItem("rel-fermi-howto","1")}catch(e){}cur=first;ask()})}
+ function ask(){const q=T.qs[cur],m=doneK(cur);if(m){reveal(m);return}const tg=parseU(q.tunit);
+  box.innerHTML=head()+`<p class="fm-k">Question ${cur+1} of 3</p><h3 class="fm-q">${esc(q.q)}</h3>
+  <p class="fm-unit">Answer in: <b>${esc(prettyT(q.tunit))}</b></p>
+  <button type="button" class="idlink fm-hintb" id="fmHintB">💡 Need a start?</button><p class="fm-hint" id="fmHint" hidden>${esc(q.hint)}</p>
+  <div class="fm-chain"><div class="fm-chead"><span>Number</span><span>Unit</span></div><div id="fmRows"></div>
+  <button type="button" class="btn sm fm-sec" id="fmAdd">+ Add factor</button></div>
+  <div class="fm-out" id="fmOut"><b class="fm-val">= ?</b></div>
+  <div class="row" style="justify-content:center"><button type="button" class="btn primary" id="fmSend" disabled>Lock it in</button></div>
+  <p class="muted small" style="text-align:center;margin:8px 0 0">Type numbers like 5.5m, 30k, 2.4e9, 1/1000 or 25%. Units like person, kg/day, cup/person/day.</p>`;
+  const rows=$("#fmRows"),out=$("#fmOut"),send=$("#fmSend");let val=null,ok=false,chain=[];
+  const calc=()=>{let v=null,u={};chain=[];rows.querySelectorAll(".fm-row").forEach((r,i)=>{const n=parseN(r.querySelector(".fm-n").value),us=r.querySelector(".fm-u").value,op=i===0?"*":r.querySelector("select").value;
+    const un=parseU(us);let nn=n;if(/%/.test(us)&&isFinite(n))nn=n*0.01;if(!isFinite(nn)||nn<=0)return;chain.push({op,v:nn,u:us.trim().slice(0,40)});
+    if(v===null){v=nn;u=un}else if(op==="/"){v=v/nn;u=addU(u,un,-1)}else{v=v*nn;u=addU(u,un,1)}});
+   u=fitTo(u,tg);val=v;ok=v!==null&&v>0&&isFinite(v)&&sameU(u,tg);
+   if(v===null){out.className="fm-out";out.innerHTML='<b class="fm-val">= ?</b><span>Start with a number and its unit.</span>';send.disabled=true;return}
+   out.className="fm-out "+(ok?"good":"bad");
+   out.innerHTML=`<b class="fm-val">= ${esc(fmtN(v))} ${esc(showU(u))}</b><span>${ok?"✅ Units match":"Units don't match yet. You need <b>"+esc(prettyT(q.tunit))+"</b>, you have <b>"+esc(showU(u))+"</b>."}</span>`;send.disabled=!ok};
+  const addRow=(focus)=>{const r=document.createElement("div");r.className="fm-row";const first=!rows.children.length;
+   r.innerHTML=`${first?'<span class="fm-first">Start</span>':'<select aria-label="Multiply or divide"><option value="*">×</option><option value="/">÷</option></select>'}<input class="fm-n" inputmode="decimal" autocomplete="off" placeholder="${first?"5.5m":"2"}" aria-label="Number"><input class="fm-u" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${first?"person":"cup/person/day"}" aria-label="Unit">${first?"":'<button type="button" class="fm-del" aria-label="Remove factor">&times;</button>'}`;
+   rows.appendChild(r);r.querySelectorAll("input,select").forEach(x=>x.addEventListener("input",calc));
+   const del=r.querySelector(".fm-del");if(del)del.addEventListener("click",()=>{r.remove();calc()});
+   r.querySelectorAll("input").forEach(x=>x.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(!send.disabled)send.click();else if(x.classList.contains("fm-u"))addRow(true)}}));
+   if(focus)r.querySelector(".fm-n").focus()};
+  addRow(false);addRow(false);addRow(false);
+  $("#fmAdd").addEventListener("click",()=>addRow(true));
+  $("#fmHintB").addEventListener("click",e=>{$("#fmHint").hidden=false;e.target.hidden=true});
+  box.querySelectorAll("[data-fk]").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.fk;ask()}));
+  send.addEventListener("click",async()=>{if(!ok||busy)return;busy=true;send.disabled=true;send.textContent="Checking...";
+   try{const {data,error}=await SB.rpc("fermi_submit",{p_k:cur,p_guess:val,p_chain:chain});if(error)throw error;
+    const m={k:cur,guess:data.guess!=null?Number(data.guess):val,pts:data.pts,answer:Number(data.answer),steps:data.steps,chain:data.status==="already"?null:chain};
+    T.mine=T.mine.filter(x=>x.k!==cur).concat([m]);busy=false;reveal(m,true);loadTop();loadDay()}
+   catch(e){busy=false;send.disabled=false;send.textContent="Lock it in";toast(typeof errText==="function"?errText(e):"Could not check. Try again.")}});
+  calc();setTimeout(()=>{const f=rows.querySelector(".fm-n");if(f&&matchMedia("(hover:hover)").matches)f.focus({preventScroll:true})},50)}
+ function chainHTML(c){if(!c||!c.length)return"";return `<div class="fm-steps mine"><p class="fm-k">Your chain</p><div class="fm-mc">${c.map((f,i)=>`${i?`<i>${f.op==="/"?"÷":"×"}</i>`:""}<span>${esc(fmtN(Number(f.v)))} ${esc(f.u||"")}</span>`).join("")}</div></div>`}
+ function reveal(m,fresh){const q=T.qs[m.k];cur=m.k;const g=Number(m.guess),a=Number(m.answer),has=isFinite(g)&&g>0;
+  const nxt=[0,1,2].find(k=>!doneK(k));
+  box.innerHTML=head()+`<p class="fm-k">Question ${m.k+1} of 3</p><h3 class="fm-q">${esc(q.q)}</h3>
+  <div class="fm-res"><p class="fm-verdict">${sq(m.pts)} ${verdict(m.pts)}</p><b class="fm-pts">+${m.pts}</b>
+  <div class="fm-cmp"><div><span class="muted small">You said</span><b>${has?esc(fmtN(g)):"–"}</b></div><div><span class="muted small">Our estimate</span><b>${esc(fmtN(a))}</b></div></div>
+  <p class="muted small" style="margin:0 0 14px">${has?(off(g,a)<1.1?"Almost exactly right.":"You were "+(g>a?"too high":"too low")+" by ×"+(+off(g,a).toPrecision(2))+"."):""} Answer in ${esc(prettyT(q.tunit))}.</p>
+  ${chainHTML(m.chain)}
+  <div class="fm-steps"><p class="fm-k">How a consultant breaks it down</p>${String(m.steps).split(" → ").map(s=>`<span>${esc(s)}</span>`).join('<i aria-hidden="true">↓</i>')}</div>
+  <div class="row" style="justify-content:center">${nxt!==undefined?`<button type="button" class="btn primary" id="fmNext">Next question →</button>`:`<button type="button" class="btn primary" id="fmNext">See today's score</button>`}</div></div>`;
+  if(fresh&&m.pts>=90&&typeof confettiBurst==="function"){const b=box.getBoundingClientRect();confettiBurst(b.left+b.width/2,b.top+120)}
+  box.querySelectorAll("[data-fk]").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.fk;ask()}));
+  $("#fmNext").addEventListener("click",()=>{if(nxt!==undefined){cur=nxt;ask()}else finish();box.scrollIntoView({behavior:"smooth",block:"start"})})}
+ let cdT=null;
+ function finish(){const tot=total(),sqs=[0,1,2].map(k=>{const m=doneK(k);return m?sq(m.pts):"⬜"}).join("");
+  const d=new Date(T.day+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+  const tt=tot>=250?"🎅 Santa's Chief Strategy Officer":tot>=200?"💼 MBB Partner":tot>=150?"📊 Senior Consultant":tot>=100?"🧮 Business Analyst":tot>=50?"🧝 Elf Intern":"☃️ Snowman (still learning)";
+  cur=0;box.innerHTML=head()+`<div class="fm-end"><p class="fm-k">Today's score</p><b class="fm-big">${tot}<small> / 300</small></b><p class="fm-sqs">${sqs}</p><h3>${tt}</h3>
+  <p class="small">Your points are added to the ${esc(GOM_MNAME)} ranking. Tap 1, 2 or 3 above to review your answers.</p>
+  <p class="fm-next">New questions in <b id="fmCd">${nextIn()}</b></p>
+  <div class="row" style="justify-content:center"><button type="button" class="btn primary" id="fmShare">Share my result</button></div></div>`;
+  box.querySelectorAll("[data-fk]").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.fk;ask()}));
+  clearInterval(cdT);cdT=setInterval(()=>{const c=$("#fmCd");if(!c){clearInterval(cdT);return}c.textContent=nextIn();if(c.textContent==="00:00:00"){clearInterval(cdT);setTimeout(load,3000)}},1000);
+  $("#fmShare").addEventListener("click",()=>{const t=`🎄 REL Daily Fermi · ${d}\n${sqs} ${tot}/300\nrelulfg.com/#/play/unicorn`;
+   if(navigator.share){navigator.share({text:t}).catch(()=>{})}else(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied. Paste it anywhere."),()=>toast(t))})}
+ /* ---- rankings: today and this month ---- */
+ const rowsHTML=(data,key)=>{const M=["🥇","🥈","🥉"],myN=isMem()?ST.member.rel_id:null;return data.map((r,i)=>`<tr${r.rel_id&&r.rel_id===myN?' class="lb-me"':""}><td class="n">${i<3?M[i]:i+1}</td><td><span class="lb-who">${avatar(r.full_name,r.photo_path,false,r.rel_id)}${esc(r.full_name)}${r.rel_id&&r.rel_id===myN?" (you)":""}</span></td><td class="p">${Number(r[key]).toLocaleString("en-US")}</td></tr>`).join("")};
+ let boardTab="day";
+ async function loadTop(){const tb=$("#fermiTop");if(!tb||!SB||boardTab!=="month")return;try{const {data,error}=await SB.rpc("arcade_board",{p_game:GOM_BOARD});if(error)throw error;
+  tb.innerHTML=data&&data.length?rowsHTML(data,"best"):'<tr><td colspan="3" class="muted">No points yet this month. Be the first.</td></tr>'}catch(e){tb.innerHTML='<tr><td colspan="3" class="muted">The ranking opens soon.</td></tr>'}}
+ async function loadDay(){const tb=$("#fermiTop");if(!tb||!SB||boardTab!=="day")return;if(!isMem()){tb.innerHTML='<tr><td colspan="3" class="muted">Log in to see today&#39;s ranking.</td></tr>';return}
+  try{const {data,error}=await SB.rpc("fermi_day_board");if(error)throw error;
+  tb.innerHTML=data&&data.length?rowsHTML(data,"total"):'<tr><td colspan="3" class="muted">Nobody has played today yet. Be the first.</td></tr>'}catch(e){tb.innerHTML='<tr><td colspan="3" class="muted">The ranking opens soon.</td></tr>'}}
+ document.querySelectorAll("[data-fboard]").forEach(b=>b.addEventListener("click",()=>{boardTab=b.dataset.fboard;document.querySelectorAll("[data-fboard]").forEach(x=>x.setAttribute("aria-selected",x===b));
+  const tb=$("#fermiTop");if(tb)tb.innerHTML='<tr><td class="muted">Loading...</td></tr>';boardTab==="day"?loadDay():loadTop()}));
+ load();loadDay();
+ /* reload when someone logs in or out */
+ let wasMem=isMem();setInterval(()=>{const m=isMem();if(m!==wasMem){wasMem=m;T=null;load();boardTab==="day"?loadDay():loadTop()}},1500)}
 
 
 /* ---------- hidden extras ---------- */
