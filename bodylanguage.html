@@ -180,15 +180,7 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <section class="card" id="s-done" hidden>
     <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
     <h2 id="dh">You're in!</h2>
-    <p class="l" id="dl">Screenshot your ticket. See you there.</p>
-    <div class="ticket">
-      <div class="t1">REL · Admit one</div>
-      <div class="t2" id="tn">Your name</div>
-      <div class="t3">Body Language with Elie Habib</div>
-      <hr>
-      <div class="row"><div><span>Date</span>Thu 17 Dec</div><div><span>Time</span>12:00 PM</div><div><span>Ticket</span><b id="tno">#—</b></div></div>
-      <div class="row" style="margin-top:10px"><div><span>Place</span>Conference Room, Block D, ULFG II</div></div>
-    </div>
+    <p class="l" id="dl">Your seat is saved. See you there.</p>
     <div class="earn" id="earn"></div>
     <div class="acts">
       <a class="a1" id="cal" target="_blank" rel="noopener">Add to my calendar</a>
@@ -341,8 +333,7 @@ async function submit(){
 
 function done(fresh){
   show('s-done');
-  $('tn').textContent=me.name;$('tno').textContent='#'+String(me.ticket||1).padStart(3,'0');
-  const first=me.name.split(' ')[0];$('dh').textContent='You\'re in, '+first+'!';
+    const first=me.name.split(' ')[0];$('dh').textContent='You\'re in, '+first+'!';
   const pts=3+(me.quiz||0);
   const earn=$('earn');earn.textContent='';
   const b=document.createElement('b');
