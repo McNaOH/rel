@@ -4813,7 +4813,7 @@ const paneErr=e=>{const p=tpane();if(p)p.innerHTML=`<div class="empty"><p>${esc(
 
 /* ---- REL Dive: answers players typed that are not on our list yet. President and VP add or reject them ---- */
 async function paneDive(){loading();try{const {data,error}=await SB.rpc("dive_miss_list");if(error)throw error;const p=tpane();if(!p)return;
- const T=[[10,"🫧 10"],[15,"🐚 15"],[30,"🐠 30"],[60,"🦑 60"],[85,"🐋 85"],[100,"💎 100"]];
+ const T=[[10,"🌊 10"],[15,"🐚 15"],[30,"🐠 30"],[60,"🦑 60"],[85,"🐋 85"],[100,"💎 100"]];
  p.innerHTML=`<p class="muted" style="max-width:44em">When players type an answer that isn't on the list, it shows up here. If it's right, pick how rare it is and it's added for everyone straight away. If it's wrong, tap ✕. The most-typed answers come first.</p>`+
  (data&&data.length?`<div class="dmiss">${data.map((r,i)=>`<div class="dmiss-r" data-i="${i}"><div><p class="muted small" style="margin:0">${esc(r.q)}</p><b>${esc(r.said)}</b> <span class="muted small">typed ${r.cnt}×</span></div><div class="dmiss-b">${T.map(t=>`<button type="button" class="btn sm" data-t="${t[0]}">${t[1]}</button>`).join("")}<button type="button" class="btn sm" data-t="0" aria-label="Reject">✕</button></div></div>`).join("")}</div>`:'<div class="empty"><p>Nothing new. Players only typed answers that are already on the list.</p></div>');
  p.querySelectorAll(".dmiss-r").forEach(el=>{const r=data[+el.dataset.i];el.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",async()=>{el.querySelectorAll("button").forEach(x=>x.disabled=true);
