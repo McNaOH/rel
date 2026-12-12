@@ -1152,7 +1152,13 @@ footer .vres.no:not(:empty),footer .vres.ok:not(:empty){background:rgba(248,246,
 .shake{animation:dv-shake .35s}
 @keyframes dv-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.oc-diver{transition:none}.oc-marks i,.ocean.splash .oc-diver::before,.shake{animation:none}}
+.oc-bub{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:inset -1px -1px 0 rgba(255,255,255,.4);animation:oc-rise 6s linear infinite;pointer-events:none}
+@keyframes oc-rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.8}50%{transform:translateY(-210px) translateX(6px)}100%{transform:translateY(-440px) translateX(-4px);opacity:0}}
+.dive-fb .tier small{font-weight:600;color:var(--muted);font-size:.85rem;margin-left:6px}
+.dive-fb .tier-60{color:#6D28D9}.dive-fb .tier-85{color:#1D4ED8}.dive-fb .tier-100{color:#800020;text-shadow:0 0 12px rgba(128,0,32,.25)}
+@media (prefers-reduced-motion:reduce){.oc-bub{animation:none;display:none}}
 .dive-row{font-size:1.5rem;letter-spacing:.12em;margin:0}
+.dmiss{display:grid;gap:10px}.dmiss-r{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}.dmiss-b{display:flex;flex-wrap:wrap;gap:6px}.dmiss-b .btn{padding:6px 10px}
 .clue-form{display:flex;gap:8px;margin-top:12px;max-width:440px}
 .clue-form input{flex:1;min-height:50px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 20px;font:400 16px var(--f-body)}
 .clue-form input:focus{outline:none;border-color:var(--fill)}
@@ -1773,6 +1779,17 @@ a.win:active{transform:scale(.98)}
 .fm-steps.mine{background:#F3F0FA}.fm-mc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}.fm-mc i{font-style:normal;font-weight:700;color:var(--brand-ink)}
 .fm-sqs{font-size:1.8rem;letter-spacing:4px;margin:6px 0}.fm-next{font-size:.95rem;color:var(--muted)}.fm-next b{color:var(--brand-ink);font-variant-numeric:tabular-nums}
 @media(max-width:520px){.fermi .fm-row{grid-template-columns:44px .8fr 1.3fr 22px!important}.fm-chead{grid-template-columns:44px .8fr 1.3fr 22px}.fermi .fm-row input{font-size:16px}}
+.fm-gin{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:4px 14px;background:#fff}.fm-gin:focus-within{border-color:var(--fill)}
+.fm-gin input{flex:1;min-width:0;border:0;outline:0;font:700 1.4rem var(--f-body);padding:10px 0;background:transparent;color:var(--ink)}.fm-gin span{color:var(--muted);font-size:.95rem;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.fm-prev{text-align:center;min-height:1.3em;margin:8px 0 10px}.fm-acts{justify-content:center;gap:8px}
+.fm-calc{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--alt)}
+.fm-cx{width:100%;box-sizing:border-box;font:600 1.1rem var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:right}
+.fm-cr{text-align:right;font-weight:700;color:var(--brand-ink);margin:6px 2px 10px;min-height:1.2em}
+.fm-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fm-keys button{font:700 1.1rem var(--f-body);padding:12px 0;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.fm-keys button:active{transform:scale(.96)}.fm-keys .fm-kc{background:var(--tint);color:var(--brand-ink)}.fm-keys .fm-kuse{grid-column:span 2;background:var(--fill);color:#fff;border-color:var(--fill);font-size:.95rem}
+.fm-dir{font-weight:700;margin:0 0 12px;color:var(--muted)}.fm-dir.low{color:#1D4ED8}.fm-dir.high{color:#B45309}.fm-dir.exact{color:#15803D}
+.fm-src{font-size:.85rem;color:var(--muted);margin:-6px 0 14px;font-style:italic}
+.fm-days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.fm-days .btn{padding:8px 12px;font-size:.92rem}
 /* ===== Ambassador program ===== */
 .lg-vita{background:#fff}
 .ambl{background:linear-gradient(120deg,#800020,#5A0017);color:#fff;padding:40px 0}
@@ -2094,15 +2111,15 @@ a.win:active{transform:scale(.98)}
 <form id="gDiveForm" class="clue-form" autocomplete="off" hidden><label class="sr-only" for="gDiveIn">Your answer</label><input id="gDiveIn" placeholder="Type your answer" maxlength="60" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn primary" type="submit">Dive</button></form>
 <p class="dive-try" id="gDiveTry" role="status" aria-live="polite" hidden></p>
 <div class="dive-fb" id="gDiveFb" hidden></div>
-<div class="row"><button type="button" class="btn primary" id="gDiveGo">Start today&#39;s dive</button><button type="button" class="btn" id="gDiveEndless" hidden>&#9854; Endless Dive</button><button type="button" class="btn" id="gDiveSkip" hidden>Skip (&minus;5 s)</button></div>
+<div class="row"><button type="button" class="btn primary" id="gDiveGo">Start today&#39;s dive</button><button type="button" class="btn" id="gDiveEndless" hidden>&#9854; Unlimited Dive</button><button type="button" class="btn" id="gDiveSkip" hidden>Skip (&minus;5 s)</button></div>
 </div></div></div>
 <div>
-<ul class="rules"><li>7 questions a day, 25 seconds each. Type any answer you can think of.</li><li>The rarer your answer, the deeper you dive: &#128167; 100 m, &#128031; 250 m, &#128025; 500 m, &#128011; 1,000 m.</li><li>Wrong guesses cost 2 seconds, so think, then type. Part of a name works too (&ldquo;master&rdquo; finds Master Chips).</li><li>Your 7 questions are picked just for you from over 150, and you won&#39;t see the same one again for 3 weeks.</li><li>Not sure of the spelling? Type what you think and we suggest the full answer.</li><li><b>Endless Dive:</b> one air tank, random questions. Rare answers refill your air. Play as much as you want.</li></ul>
+<ul class="rules"><li><b>7 prompts a day</b>, the same for everyone. <b>25 seconds</b> each. Type any answer that fits.</li><li><b>The rarer your answer, the more you score</b>, and every point takes you 10 m deeper: &#127754; Sea Foam 10 &middot; &#128026; Seashell 15 &middot; &#128032; Reef Fish 30 &middot; &#129425; Night Squid 60 &middot; &#128011; Abyss Whale 85 &middot; &#128142; Black Pearl 100.</li><li>A perfect dive is 700 points: <b>7,000 m</b>.</li><li>Wrong answer? No penalty. Try another one while the clock runs.</li><li>No hints and no suggestions. Small typos are forgiven, so spell it the way you know it.</li><li><b>&#9854; Unlimited Dive:</b> as many 7-prompt dives as you want, from 370+ prompts. You never get a prompt you&#39;ve already seen until you&#39;ve seen them all.</li></ul>
 <div class="qstat"><div><span class="muted small">Depth</span><br><b data-gtime="dive">0 m</b></div><div><span class="muted small">Your streak</span><br><b data-gstreak="dive">0 days</b></div><div><span class="muted small">Your best</span><br><b data-gbest="dive">&ndash;</b></div></div>
 <p class="g2-msg" data-gmsg="dive" role="status" aria-live="polite"></p>
 <div class="row"><button type="button" class="btn primary" data-gshare="dive" hidden>Copy my result</button></div>
 <div class="g2-top" data-gafter="dive" hidden><h3>Today&#39;s ranking</h3><table class="lb"><tbody data-gboard="dive"></tbody></table></div>
-<div class="g2-top" id="gDiveEBoard" hidden><h3>Endless Dive records</h3><table class="lb"><tbody></tbody></table></div>
+<div class="g2-top" id="gDiveEBoard" hidden><h3>Unlimited Dive records</h3><table class="lb"><tbody></tbody></table></div>
 </div>
 </div>
 </div><div class="pane" data-pane="unicorn" data-label="&#9733; Game of the month"><div class="gom" id="gomBanner"><span class="gom-tag">Game of the month</span><h3 class="gom-name" id="gomName">Flappy Founder</h3><p class="gom-sub" id="gomSub">A new game takes this spot every month. The ranking starts again on the 1st.</p></div><div class="g2-top gom-board"><div class="fm-bt" role="tablist" aria-label="Fermi ranking"><button type="button" role="tab" data-fboard="day" aria-selected="true">Today</button><button type="button" role="tab" data-fboard="month" aria-selected="false" id="fermiTabM">This month</button></div><table class="lb"><tbody id="fermiTop"><tr><td class="muted">Loading...</td></tr></tbody></table></div>
@@ -4786,13 +4803,23 @@ function memberView(box){const m=ST.member,first=(m.full_name||"").split(" ")[0]
 function renderTeam(){const box=$("#teamBody");if(!box)return;
  if(!SB||!ST.team){box.innerHTML=accHead("Team area","This area is only for the REL team.");return}
  const tabs=[];[["applications","apps","Applications"],["events","events","Events"],["announcements","news","Announcements"],["points","points","Points"],["honors","honors","Member of the month"],["newsletter","subs","Newsletter"],["content","content","Content"]].forEach(x=>{if(can(x[0]))tabs.push([x[1],x[2]])});
- tabs.push(["members","Members"]);if(can("ambassadors"))tabs.push(["amb","Ambassadors"]);if(isAdmin())tabs.push(["recruit","Recruitment"]);if(ST.team.role==="president"){tabs.push(["access","Access"]);tabs.push(["forge","The Forge"])}
+ tabs.push(["members","Members"]);if(can("ambassadors"))tabs.push(["amb","Ambassadors"]);if(isAdmin())tabs.push(["recruit","Recruitment"]);if(isAdmin())tabs.push(["dive","Dive answers"]);if(ST.team.role==="president"){tabs.push(["access","Access"]);tabs.push(["forge","The Forge"])}
  if(!tabs.some(t=>t[0]===teamTab))teamTab=tabs[0][0];
  box.innerHTML=accHead("Team area","You are logged in as "+ST.team.position+".")+`<div class="tabs" role="tablist">${tabs.map(t=>`<button type="button" class="tab" role="tab" aria-selected="${t[0]===teamTab}" data-tt="${t[0]}">${t[1]}</button>`).join("")}</div><div id="teamPane"></div>`;
- ({apps:paneApps,events:paneEvents,news:paneNews,members:paneMembers,amb:paneAmb,points:panePoints,honors:paneHonors,subs:paneSubs,access:paneAccess,content:paneContent,forge:paneForge,recruit:paneRecruit})[teamTab]()}
+ ({apps:paneApps,events:paneEvents,news:paneNews,members:paneMembers,amb:paneAmb,points:panePoints,honors:paneHonors,subs:paneSubs,access:paneAccess,content:paneContent,forge:paneForge,recruit:paneRecruit,dive:paneDive})[teamTab]()}
 const tpane=()=>$("#teamPane");
 const LOAD_MSGS=["Loading...", "Warming up the bulb...", "Herding the data...", "One moment, fetching things...", "Almost there..."];const loading=()=>{const p=tpane();if(p)p.innerHTML='<p class="muted">'+LOAD_MSGS[Math.floor(Math.random()*LOAD_MSGS.length)]+'</p>'};
 const paneErr=e=>{const p=tpane();if(p)p.innerHTML=`<div class="empty"><p>${esc(errText(e))}</p></div>`};
+
+/* ---- REL Dive: answers players typed that are not on our list yet. President and VP add or reject them ---- */
+async function paneDive(){loading();try{const {data,error}=await SB.rpc("dive_miss_list");if(error)throw error;const p=tpane();if(!p)return;
+ const T=[[10,"🫧 10"],[15,"🐚 15"],[30,"🐠 30"],[60,"🦑 60"],[85,"🐋 85"],[100,"💎 100"]];
+ p.innerHTML=`<p class="muted" style="max-width:44em">When players type an answer that isn't on the list, it shows up here. If it's right, pick how rare it is and it's added for everyone straight away. If it's wrong, tap ✕. The most-typed answers come first.</p>`+
+ (data&&data.length?`<div class="dmiss">${data.map((r,i)=>`<div class="dmiss-r" data-i="${i}"><div><p class="muted small" style="margin:0">${esc(r.q)}</p><b>${esc(r.said)}</b> <span class="muted small">typed ${r.cnt}×</span></div><div class="dmiss-b">${T.map(t=>`<button type="button" class="btn sm" data-t="${t[0]}">${t[1]}</button>`).join("")}<button type="button" class="btn sm" data-t="0" aria-label="Reject">✕</button></div></div>`).join("")}</div>`:'<div class="empty"><p>Nothing new. Players only typed answers that are already on the list.</p></div>');
+ p.querySelectorAll(".dmiss-r").forEach(el=>{const r=data[+el.dataset.i];el.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",async()=>{el.querySelectorAll("button").forEach(x=>x.disabled=true);
+  try{const {error}=await SB.rpc("dive_miss_decide",{p_qid:r.qid,p_n:r.n,p_tier:+b.dataset.t,p_show:r.said});if(error)throw error;el.remove();toast(+b.dataset.t?"Added to the list.":"Rejected.")}
+  catch(e){el.querySelectorAll("button").forEach(x=>x.disabled=false);toast(errText(e))}}))})}
+ catch(e){paneErr(e)}}
 
 /* ---- Recruitment results (welcome tour + quiz ideas), President and VP ---- */
 const RC_IDEAS={bignames:"Meet big names",networking:"Networking nights",pitch:"Pitch your idea",forge:"Build a startup",bitcoin:"Pizza and money night",competition:"Competitions",hangout:"REL hangouts",visit:"Behind the scenes",abroad:"Study abroad"};
@@ -6712,110 +6739,100 @@ const whenReady=f=>{const t=n=>{if(typeof ST!=="undefined"&&ST.ready)f();else if
 
 /* ----- REL Dive: name something, the rarer the answer the deeper you go. The questions and answers live on the server ----- */
 (function(){const root=$("#gDive");if(!root)return;
- const PER=7,TIERS={0:["⚪","Missed"],10:["💧","Shallow"],25:["🐟","Reef"],50:["🐙","Deep"],100:["🐋","Abyss"]};
- const TXT={10:"A common answer.",25:"Less common. Nice.",50:"Rare find!",100:"One of the rarest answers!"};
- /* ---------- the ocean: the diver sinks after every answer ---------- */
+ /* REL Dive. 7 prompts a day, the same for everyone. 25 seconds each. Rarer answers score more:
+    10, 15, 30, 60, 85 or 100 points. Depth = points × 10, so the deepest possible dive is 7,000 m.
+    No suggestions, ever: the server forgives typos but never shows you answers before you give one. */
+ const PER=7,MAX=7000;
+ const TIERS={0:["⚪","Missed","Nothing this time."],10:["🌊","Sea Foam","The answer almost everyone gives."],15:["🐚","Seashell","A very common answer."],
+  30:["🐠","Reef Fish","A good answer. Some people find it."],60:["🦑","Night Squid","Rare! Few people think of this one."],85:["🐋","Abyss Whale","Very rare. Deep thinking."],100:["💎","Black Pearl","One of a kind. Almost nobody finds this."]};
+ const tier=p=>TIERS[p]||TIERS[0];
  const ZONES=[[0,"Sunlight zone"],[1000,"Twilight zone"],[2500,"Midnight zone"],[4500,"The Abyss"],[6000,"The Trench"]];
- const LIFE=[[300,"🐠"],[800,"🐢"],[1500,"🦑"],[2200,"🪼"],[3200,"🦈"],[4100,"🐋"],[5200,"🐡"],[6400,"🦐"]];
+ const LIFE=[[350,"🐠"],[800,"🐢"],[1400,"🪼"],[2000,"🦑"],[2800,"🦈"],[3600,"🐋"],[4400,"🐡"],[5300,"🦐"],[6300,"🦀"]];
  const oc=$("#gDiveOcean"),diver=$("#gDiveDiver"),dLbl=$("#gDiveDepth"),zLbl=$("#gDiveZone");
- let scaleMax=7000,shown=0,raf=0;
- function drawOcean(){if(!oc)return;const t=oc.querySelector(".oc-marks");if(!t)return;const step=scaleMax>14000?4000:scaleMax>7000?2000:1000;let h="";
-  for(let m=step;m<scaleMax;m+=step)h+=`<span style="top:${(m/scaleMax*100).toFixed(2)}%">${m>=1000?m/1000+"k":m}</span>`;
-  h+=LIFE.filter(l=>l[0]<scaleMax).map((l,i)=>`<i style="top:${(l[0]/scaleMax*100).toFixed(2)}%;left:${i%2?58:30}%">${l[1]}</i>`).join("");t.innerHTML=h}
+ let shown=0,raf=0;
+ function drawOcean(){if(!oc)return;const t=oc.querySelector(".oc-marks");if(!t)return;let h="";
+  for(let m=1000;m<MAX;m+=1000)h+=`<span style="top:${(6+m/MAX*88).toFixed(2)}%">${m/1000}k</span>`;
+  h+=LIFE.map((l,i)=>`<i style="top:${(6+l[0]/MAX*88).toFixed(2)}%;left:${i%2?62:26}%">${l[1]}</i>`).join("");
+  h+=Array.from({length:14},(_,i)=>`<b class="oc-bub" style="left:${(7+i*6.7)%92}%;animation-delay:${(i*0.83)%6}s;animation-duration:${5+i%4}s"></b>`).join("");t.innerHTML=h}
  const zoneOf=m=>ZONES.filter(z=>m>=z[0]).pop()[1];
- function sinkTo(m,instant){if(!oc)return;if(m>scaleMax*.92){scaleMax=Math.ceil(m*1.35/1000)*1000;drawOcean()}
-  const pct=Math.min(95,6+m/scaleMax*88);diver.style.transition=instant?"none":"";diver.style.top=pct+"%";oc.style.setProperty("--dark",Math.min(1,m/6500).toFixed(3));
-  zLbl.textContent=zoneOf(m);cancelAnimationFrame(raf);const from=shown,t0=performance.now(),dur=instant?0:1200;
+ function sinkTo(m,instant){if(!oc)return;const pct=Math.min(95,6+m/MAX*88);diver.style.transition=instant?"none":"";diver.style.top=pct+"%";oc.style.setProperty("--dark",Math.min(1,m/6500).toFixed(3));
+  zLbl.textContent=zoneOf(m);cancelAnimationFrame(raf);const from=shown,t0=performance.now(),dur=instant?0:1400;
   const tick=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,3);shown=Math.round(from+(m-from)*e);dLbl.textContent=shown.toLocaleString("en-US")+" m";if(k<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
   if(!instant&&m>from){oc.classList.remove("splash");void oc.offsetWidth;oc.classList.add("splash")}}
- function resetOcean(){scaleMax=7000;shown=0;drawOcean();sinkTo(0,true)}
- const qEl=$("#gDiveQ"),nEl=$("#gDiveN"),form=$("#gDiveForm"),inp=$("#gDiveIn"),fb=$("#gDiveFb"),go=$("#gDiveGo"),barW=$("#gDiveBarWrap"),bar=$("#gDiveBar"),tryEl=$("#gDiveTry"),endBtn=$("#gDiveEndless"),skipBtn=$("#gDiveSkip"),airEl=$("#gDiveAir");
+ function resetOcean(){shown=0;drawOcean();sinkTo(0,true)}
+ const qEl=$("#gDiveQ"),nEl=$("#gDiveN"),form=$("#gDiveForm"),inp=$("#gDiveIn"),fb=$("#gDiveFb"),go=$("#gDiveGo"),barW=$("#gDiveBarWrap"),bar=$("#gDiveBar"),tryEl=$("#gDiveTry"),unlBtn=$("#gDiveEndless"),skipBtn=$("#gDiveSkip"),airEl=$("#gDiveAir");
+ if(skipBtn)skipBtn.remove();
  const shake=()=>{form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake")};
- let iv=null,deadline=0,total=25,mode="daily",busy=false,D=null,E=null,ended=false;
- const row=()=>(D?D.pts:[]).map(p=>TIERS[p]?TIERS[p][0]:"⚪").join("");
+ let iv=null,deadline=0,mode="daily",busy=false,D=null,U=null,ended=false;
+ const S=()=>mode==="unl"?U:D;
+ const row=x=>((x||S())?(x||S()).pts:[]).map(p=>tier(p)[0]).join("");
  const depthStat=()=>{const t=document.querySelector('[data-gtime="dive"]');if(t)t.textContent=((D&&D.depth)||0).toLocaleString("en-US")+" m"};
- function rank(m){return m<1500?"Snorkeler":m<3000?"Reef explorer":m<4500?"Deep diver":m<6000?"Submariner":"Abyss legend"}
- const chipsHTML=list=>list&&list.length?`<div class="dive-chips"><span>Deep answers:</span>${list.map(e=>`<span>${TIERS[e.p]?TIERS[e.p][0]:""} ${esc(e.show)}</span>`).join("")}</div>`:"";
- function timer(ms,secs,onEnd){clearInterval(iv);total=secs;deadline=Date.now()+ms;barW.hidden=false;barW.classList.remove("low");let fired=false;
-  iv=setInterval(()=>{const left=deadline-Date.now();bar.style.width=Math.max(0,Math.min(100,left/(total*10)))+"%";barW.classList.toggle("low",left<5000);if(airEl)airEl.textContent=Math.max(0,Math.ceil(left/1000))+" s";if(left<=0&&!fired){fired=true;onEnd()}},100)}
+ function rank(m){return m<1000?"Snorkeler":m<2000?"Reef explorer":m<3000?"Deep diver":m<4500?"Submariner":m<6000?"Abyss legend":"Trench king"}
+ const chipsHTML=list=>list&&list.length?`<div class="dive-chips"><span>Rare answers:</span>${list.map(e=>`<span>${tier(e.p)[0]} ${esc(e.show)}</span>`).join("")}</div>`:"";
+ function timer(ms,onEnd){clearInterval(iv);deadline=Date.now()+ms;barW.hidden=false;barW.classList.remove("low");let fired=false;
+  iv=setInterval(()=>{const left=deadline-Date.now();bar.style.width=Math.max(0,Math.min(100,left/250))+"%";barW.classList.toggle("low",left<5000);if(airEl)airEl.textContent=Math.max(0,Math.ceil(left/1000))+" s";if(left<=0&&!fired){fired=true;onEnd()}},100)}
  const setLeft=ms=>{if(ms!=null)deadline=Date.now()+ms};
  const lockForm=on=>{busy=on;form.querySelectorAll("input,button").forEach(x=>{if(x!==inp)x.disabled=on});form.classList.toggle("emp-busy",on)};
- /* "did you mean": the server read what you typed and found the answers it could be */
- function suggest(t,list,amb,send){tryEl.hidden=false;
-  tryEl.innerHTML=`<span>${amb?`“${esc(t)}” fits more than one answer. Which one?`:`Did you mean:`}</span><span class="dive-sug">${list.map(s=>`<button type="button" class="dsug" data-v="${esc(s)}">${esc(s)}</button>`).join("")}<button type="button" class="dsug no" data-keep="1">${amb?"None of these":`No, keep “${esc(t)}”`}</button></span>`;
-  tryEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(busy)return;tryEl.hidden=true;b.dataset.keep?send(t,true):send(b.dataset.v,false)}))}
  function wrongMsg(t,kind){inp.value="";inp.focus();tryEl.hidden=false;shake();if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
-  tryEl.textContent=kind==="again"?`You already tried “${t}”.`:mode==="endless"?`“${t}” isn't on our list. −2 s of air.`:`“${t}” isn't on our list. −2 s, try another one.`}
-
- /* ---------- daily dive ---------- */
- function idle(){clearInterval(iv);form.hidden=true;barW.hidden=true;skipBtn.hidden=true}
- function show(o){mode="daily";ended=false;tryEl.hidden=true;fb.hidden=true;go.hidden=true;endBtn.hidden=true;skipBtn.hidden=true;form.hidden=false;
-  nEl.textContent="Question "+(o.i+1)+" of "+PER;qEl.textContent=o.q;inp.value="";inp.focus();msgEl("dive").textContent="";
-  timer(o.left,25,()=>dSend(inp.value,false,true))}
- function result(r){idle();D=r;depthStat();sinkTo(D.depth);const x=r.result,p=x.p||0;
-  fb.innerHTML=`<p class="tier">${TIERS[p][0]} ${TIERS[p][1]} +${p*10} m</p><p class="muted">${p?"“"+esc(x.show)+"”: "+TXT[p]:("Time's up!"+(x.tried?" None of your answers were on our list.":""))}</p>${chipsHTML(r.chips)}`;
-  fb.hidden=false;go.hidden=false;go.textContent=D.finished?"See my depth":"Dive deeper";go.focus()}
- async function dSend(text,pick,final){if(busy&&!final)return;const t=String(text||"").trim();
-  if(!final&&!t)return;lockForm(true);
-  try{const {data:r,error}=await SB.rpc("dive_answer",{p_text:t,p_pick:!!pick,p_final:!!final});if(error)throw error;
+  tryEl.textContent=kind==="again"?`You already tried “${t}”.`:kind==="amb"?`“${t}” could be more than one answer. Be more specific.`:`“${t}” isn't on our list. Try another one.`}
+ function idle(){clearInterval(iv);form.hidden=true;barW.hidden=true}
+ function show(o){ended=false;tryEl.hidden=true;fb.hidden=true;go.hidden=true;unlBtn.hidden=true;form.hidden=false;
+  nEl.textContent=(mode==="unl"?"Unlimited Dive · ":"")+"Prompt "+(o.i+1)+" of "+PER;qEl.textContent=o.q;inp.value="";inp.focus();msgEl("dive").textContent="";
+  timer(o.left,()=>send(inp.value,true))}
+ function result(r){idle();if(mode==="unl")U=r;else{D=r;depthStat()}sinkTo(r.depth);const x=r.result,p=x.p||0,t=tier(p);
+  fb.innerHTML=`<p class="tier tier-${p}">${t[0]} ${t[1]} <small>+${p} pts · +${(p*10).toLocaleString("en-US")} m</small></p><p class="muted">${p?"“"+esc(x.show)+"”. "+t[2]:("Time's up!"+(x.tried?" None of your answers were on our list.":""))}</p>${chipsHTML(r.chips)}`;
+  fb.hidden=false;go.hidden=false;go.textContent=r.finished?"See my depth":"Dive deeper ↓";go.focus();if(p===100&&typeof confettiBurst==="function"){const b=oc.getBoundingClientRect();confettiBurst(b.left+b.width/2,b.top+b.height/2)}}
+ async function send(text,final){if(busy&&!final)return;const t=String(text||"").trim();if(!final&&!t)return;lockForm(true);
+  try{const {data:r,error}=mode==="unl"?await SB.rpc("dive_unl_answer",{p_run:U.run,p_text:t,p_final:!!final}):await SB.rpc("dive_answer",{p_text:t,p_pick:false,p_final:!!final});if(error)throw error;
    if(r.result){result(r);return}
-   if(r.suggest&&r.suggest.length){if(r.open)setLeft(r.open.left);suggest(t,r.suggest,r.amb,(v,pk)=>dSend(v,pk,false));return}
    if(r.wrong){if(r.open)setLeft(r.open.left);wrongMsg(t,r.wrong);return}
-   if(r.open){setLeft(r.open.left);if(final)setTimeout(()=>dSend(inp.value,false,true),900);return}
-   D=r;idle();resume(true)}
+   if(r.open){setLeft(r.open.left);if(final)setTimeout(()=>send(inp.value,true),900);return}
+   if(mode==="unl"){U=r;idle();uResume()}else{D=r;idle();resume(true)}}
   catch(e){tryEl.hidden=false;tryEl.textContent=errText(e)}finally{lockForm(false)}}
+ function shareText(x,label){return `🤿 REL Dive ${label}: ${(x.depth||0).toLocaleString("en-US")} m\n${row(x)}\nrelulfg.com/#/play/dive`}
+ /* ---------- daily dive ---------- */
  function end(fresh){idle();go.hidden=true;depthStat();const m=(D.depth||0).toLocaleString("en-US");
   sinkTo(D.depth||0,!fresh);nEl.textContent="Today's dive";qEl.textContent=m+" m · "+rank(D.depth||0);
-  fb.innerHTML=`<p class="dive-row">${row()}</p><p class="muted">New questions tomorrow, picked just for you. Want more? Try Endless Dive.</p>`;fb.hidden=false;endBtn.hidden=false;endBtn.textContent="♾ Endless Dive";
-  const text="REL Dive "+DAY+": "+m+" m\n"+row();if(!ended){ended=true;finish("dive",DIVE_MAX-(D.depth||0),true,text,!fresh)}
+  fb.innerHTML=`<p class="dive-row">${row(D)}</p><p class="muted">Everyone got the same 7 prompts today. New ones at midnight. Want more? Unlimited Dive never runs out.</p>`;fb.hidden=false;unlBtn.hidden=false;unlBtn.textContent="♾ Unlimited Dive";
+  if(!ended){ended=true;finish("dive",MAX-(D.depth||0),true,shareText(D,DAY),!fresh)}
   if(fresh&&D.status==="saved"){toast("Saved to today's ranking. +1 club point.");if(typeof window.relGamesChanged==="function")window.relGamesChanged()}}
  function resume(quiet){depthStat();sinkTo(D.depth||0,true);
-  if(D.note==="left")msgEl("dive").textContent="You left during a question, so it counted as a miss.";
+  if(D.note==="left")msgEl("dive").textContent="You left during a prompt, so it counted as a miss.";
   if(D.finished){end(!quiet);return}
   if(D.open){show(D.open);return}
-  go.hidden=false;endBtn.hidden=false;
-  if(D.pts.length){nEl.textContent=D.pts.length+" of "+PER+" done";qEl.textContent="Keep diving";fb.innerHTML=`<p class="dive-row">${row()}</p>`;fb.hidden=false;go.textContent="Dive deeper"}
+  go.hidden=false;unlBtn.hidden=false;unlBtn.textContent="♾ Unlimited Dive";
+  if(D.pts.length){nEl.textContent=D.pts.length+" of "+PER+" done";qEl.textContent="Keep diving";fb.innerHTML=`<p class="dive-row">${row(D)}</p>`;fb.hidden=false;go.textContent="Dive deeper ↓"}
   else{nEl.textContent="";qEl.textContent="How deep can you go today?";go.textContent="Start today's dive"}}
+ /* ---------- Unlimited Dive: as many 7-prompt dives as you want, never a prompt you've already seen ---------- */
+ function uEnd(){idle();const m=(U.depth||0).toLocaleString("en-US"),best=U.best||0,rec=U.depth>0&&U.depth>=best;
+  nEl.textContent="Unlimited Dive";qEl.textContent=m+" m · "+rank(U.depth||0);
+  fb.innerHTML=`<p class="dive-row">${row(U)}</p><p class="tier">${rec?"🏆 Your deepest Unlimited Dive!":"Your record: "+best.toLocaleString("en-US")+" m"}</p><p class="muted">You get prompts you haven't seen before, until you've seen them all.</p>`;fb.hidden=false;
+  go.hidden=!(D&&!D.finished);go.textContent="Back to today's dive";unlBtn.hidden=false;unlBtn.textContent="♾ Dive again";
+  if(rec&&typeof confettiBurst==="function"){const b=oc.getBoundingClientRect();confettiBurst(b.left+b.width/2,b.top+b.height/2)}
+  const sb=$("#gDiveShareU");if(sb)sb.remove();const b2=document.createElement("button");b2.type="button";b2.className="btn";b2.id="gDiveShareU";b2.textContent="Share";unlBtn.after(b2);
+  b2.addEventListener("click",()=>{const t=shareText(U,"Unlimited");if(navigator.share)navigator.share({text:t}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied."),()=>toast(t))});
+  uBoard()}
+ function uResume(){sinkTo(U.depth||0,true);if(U.finished){uEnd();return}if(U.open){show(U.open);return}
+  go.hidden=false;unlBtn.hidden=true;nEl.textContent="Unlimited Dive · "+U.pts.length+" of "+PER+" done";qEl.textContent=U.pts.length?"Keep diving":"Ready?";go.textContent=U.pts.length?"Dive deeper ↓":"Start";
+  if(U.pts.length){fb.innerHTML=`<p class="dive-row">${row(U)}</p>`;fb.hidden=false}else fb.hidden=true}
+ async function uStart(){if(busy)return;if(!SB||!ST.user){toast("Log in as a member to dive.");return}busy=true;unlBtn.disabled=true;const sb=$("#gDiveShareU");if(sb)sb.remove();
+  try{const {data:r,error}=await SB.rpc("dive_unl_start");if(error)throw error;mode="unl";U=r;resetOcean();sinkTo(U.depth||0,true);msgEl("dive").textContent="";uResume()}
+  catch(e){toast(errText(e))}finally{busy=false;unlBtn.disabled=false}}
+ async function uBoard(){const w=$("#gDiveEBoard"),tb=w&&w.querySelector("tbody");if(!tb||!SB)return;try{const {data,error}=await SB.rpc("arcade_board",{p_game:"diveunl"});if(error||!data||!data.length)return;
+  w.hidden=false;const h=w.querySelector("h3");if(h)h.textContent="Unlimited Dive records";fillBoard(tb,data,r=>r.best.toLocaleString("en-US")+" m")}catch(e){}}
  go.addEventListener("click",async()=>{if(busy)return;if(!SB||!ST.user){toast("Log in as a member to dive.");return}
-  if(mode==="endless"){mode="daily";resetOcean();if(D)sinkTo(D.depth||0,true)}
-  if(D&&D.finished){end(true);return}
-  go.disabled=true;busy=true;try{const {data:r,error}=await SB.rpc("dive_ask");if(error)throw error;D=r;if(r.open)show(r.open);else resume(false)}
+  go.disabled=true;busy=true;
+  try{if(mode==="unl"&&U&&!U.finished){const {data:r,error}=await SB.rpc("dive_unl_ask",{p_run:U.run});if(error)throw error;U=r;if(r.open)show(r.open);else uResume();return}
+   if(mode==="unl"){mode="daily";resetOcean();if(D)sinkTo(D.depth||0,true)}
+   if(D&&D.finished){end(true);return}
+   const {data:r,error}=await SB.rpc("dive_ask");if(error)throw error;D=r;if(r.open)show(r.open);else resume(false)}
   catch(e){toast(errText(e))}finally{go.disabled=false;busy=false}});
-
- /* ---------- endless dive: one air tank, rare answers refill it. The server keeps the air ---------- */
- function eQuestion(r){E=r;inp.value="";inp.focus();nEl.textContent="Endless Dive · question "+r.n;qEl.textContent=r.q;setLeft(r.left)}
- async function eStart(){if(busy)return;if(!SB||!ST.user){toast("Log in as a member to dive.");return}busy=true;endBtn.disabled=true;
-  try{const {data:r,error}=await SB.rpc("dive_endless_start");if(error)throw error;
-   mode="endless";ended=false;resetOcean();fb.hidden=true;go.hidden=true;endBtn.hidden=true;tryEl.hidden=true;form.hidden=false;skipBtn.hidden=false;msgEl("dive").textContent="";
-   timer(r.left,60,eTimeUp);eQuestion(r)}
-  catch(e){toast(errText(e))}finally{busy=false;endBtn.disabled=false}}
- async function eSend(text,pick){const t=String(text||"").trim();if(busy||!E||!t)return;lockForm(true);
-  try{const {data:r,error}=await SB.rpc("dive_endless_answer",{p_run:E.run,p_text:t,p_pick:!!pick});if(error)throw error;
-   if(r.over){eOver(r);return}
-   if(r.result){sinkTo(r.depth);tryEl.hidden=false;tryEl.textContent=`${TIERS[r.result.p][0]} “${r.result.show}” +${r.result.p*10} m, +${r.result.air} s of air`;eQuestion(r);return}
-   if(r.suggest&&r.suggest.length){setLeft(r.left);suggest(t,r.suggest,r.amb,eSend);return}
-   if(r.wrong){setLeft(r.left);wrongMsg(t,r.wrong);return}
-   setLeft(r.left)}
-  catch(e){tryEl.hidden=false;tryEl.textContent=errText(e)}finally{lockForm(false)}}
- async function eSkip(){if(mode!=="endless"||busy||!E)return;busy=true;
-  try{const {data:r,error}=await SB.rpc("dive_endless_skip",{p_run:E.run});if(error)throw error;if(r.over){eOver(r);return}tryEl.hidden=false;tryEl.textContent="Skipped. −5 s of air.";eQuestion(r)}
-  catch(e){toast(errText(e))}finally{busy=false}}
- async function eTimeUp(){if(!E)return;try{const {data:r,error}=await SB.rpc("dive_endless_end",{p_run:E.run});if(error)throw error;
-   if(r.over)eOver(r);else{setLeft(r.left);timer(r.left,60,eTimeUp)}}catch(e){setTimeout(eTimeUp,1500)}}
- function eOver(r){idle();E=null;mode="endless-over";const prevBest=r.best||0,rec=r.depth>0&&r.depth>=prevBest;
-  nEl.textContent="Out of air";qEl.textContent=(r.depth||0).toLocaleString("en-US")+" m · "+(r.n||0)+" answered";
-  fb.innerHTML=`<p class="tier">${rec?"🏆 Your best Endless Dive!":"Your best: "+prevBest.toLocaleString("en-US")+" m"}</p><p class="muted">Wrong answers cost 2 s, rarer answers give more air.</p>`;fb.hidden=false;
-  endBtn.hidden=false;endBtn.textContent="Dive again";if(!(D&&D.finished)){go.hidden=false;go.textContent=D&&D.pts&&D.pts.length?"Back to today's dive":"Start today's dive"}
-  if(rec){const b=oc.getBoundingClientRect();if(typeof confettiBurst==="function")confettiBurst(b.left+b.width/2,b.top+b.height/2)}eBoard()}
- async function eBoard(){const w=$("#gDiveEBoard"),tb=w&&w.querySelector("tbody");if(!tb||!SB)return;try{const {data,error}=await SB.rpc("arcade_board",{p_game:"diveendless"});if(error||!data||!data.length)return;
-  w.hidden=false;fillBoard(tb,data,r=>r.best.toLocaleString("en-US")+" m")}catch(e){}}
-
- form.addEventListener("submit",e=>{e.preventDefault();tryEl.hidden=true;mode==="endless"?eSend(inp.value,false):dSend(inp.value,false,false)});
- endBtn.addEventListener("click",eStart);skipBtn.addEventListener("click",eSkip);
- resetOcean();go.hidden=false;go.textContent="Start today's dive";endBtn.hidden=false;
+ form.addEventListener("submit",e=>{e.preventDefault();tryEl.hidden=true;send(inp.value,false)});
+ unlBtn.addEventListener("click",uStart);
+ resetOcean();go.hidden=false;go.textContent="Start today's dive";unlBtn.hidden=false;unlBtn.textContent="♾ Unlimited Dive";
  whenReady(async()=>{if(!SB||!ST.user){msgEl("dive").textContent="Log in as a member to dive.";return}
   try{const {data:r,error}=await SB.rpc("dive_today");if(error)throw error;if(r){D=r;resume(true)}}catch(e){msgEl("dive").textContent=errText(e)}});
- drawStats("dive");boardFor("dive");eBoard()})();
+ drawStats("dive");boardFor("dive");uBoard()})();
 drawChips();
 /* fix sub-tabs that the old gate may have hidden, then redraw the current page */
 $$(".pg .tabs.subtabs").forEach(x=>{x.hidden=false});try{showPage(cur.pg,cur.sub[cur.pg],{keep:true,noScroll:true})}catch(e){}
@@ -7009,7 +7026,7 @@ function relGate(board,game,onData){if(!board||!onData)return;if(board.parentNod
    To change it: build the new game in the "unicorn" pane, then update GOM below (key = short id, letters/numbers only).
    Daily Fermi: 3 new questions every day, the same for everyone. Questions live in the fermi_bank table (Supabase);
    tunit is the unit the answer must be in. Add rows there to add questions. */
-const GOM={key:"fermi",name:"Daily Fermi",month:"2026-12",blurb:"3 new estimation questions every day. Chain your assumptions, make the units work, and land in the right order of magnitude. Your points add up all month."};
+const GOM={key:"fermi",name:"Daily Fermi",month:"2026-12",blurb:"3 estimation questions every day, one guess each. Your score is how many times off you were, so lower is better. Your points add up all month."};
 const GOM_NOW=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Beirut",year:"numeric",month:"2-digit"}).format(new Date()).slice(0,7)}catch(e){return new Date().toISOString().slice(0,7)}})();const GOM_MONTH=GOM_NOW>GOM.month?GOM_NOW:GOM.month;
 const GOM_BOARD=GOM.key+"-"+GOM_MONTH;
 const GOM_MNAME=new Date(GOM_MONTH+"-15T12:00:00Z").toLocaleString("en-US",{month:"long",timeZone:"UTC"});
@@ -7017,134 +7034,120 @@ const GOM_MNAME=new Date(GOM_MONTH+"-15T12:00:00Z").toLocaleString("en-US",{mont
  const [y,m]=GOM_MONTH.split("-").map(Number),end=Date.UTC(y,m,1)-3*3600e3,days=Math.max(1,Math.ceil((end-Date.now())/864e5));
  n.textContent=GOM_MNAME+": "+GOM.name+(m===12?" 🎄":"");const mb=$("#fermiTabM");if(mb)mb.textContent=GOM_MNAME;sb.textContent=GOM.blurb+" "+days+(days===1?" day":" days")+" left this month. A new game takes this spot on the 1st, and the ranking starts again."})();
 const box=$("#fermi");if(box){
- /* ---- numbers ---- */
- const fmtN=v=>{if(!isFinite(v))return"?";const a=Math.abs(v);if(a>=1e15||(a>0&&a<1e-3))return v.toExponential(1).replace("e+"," × 10^").replace("e-"," × 10^-");
-  const u=[[1e12," trillion"],[1e9," billion"],[1e6," million"]];for(const [d,w] of u)if(a>=d)return(+(v/d).toPrecision(3)).toLocaleString("en-US")+w;return(+v.toPrecision(4)).toLocaleString("en-US")};
- const parseN=s=>{s=String(s||"").toLowerCase().replace(/,/g,"").replace(/×\s*10\^/g,"e").replace(/x\s*10\^/g,"e").replace(/\s+/g," ").trim();if(!s)return NaN;
-  const fr=/^(-?\d*\.?\d+(?:e[+-]?\d+)?)\s*\/\s*(\d*\.?\d+(?:e[+-]?\d+)?)$/.exec(s);if(fr)return parseFloat(fr[1])/parseFloat(fr[2]);
-  const m=/^(-?\d*\.?\d+(?:e[+-]?\d+)?)\s*(k|thousand|m|mn|mio|million|b|bn|billion|t|tn|trillion|%)?$/.exec(s);if(!m)return NaN;
-  const mul={k:1e3,thousand:1e3,m:1e6,mn:1e6,mio:1e6,million:1e6,b:1e9,bn:1e9,billion:1e9,t:1e12,tn:1e12,trillion:1e12,"%":0.01}[m[2]]||1;return parseFloat(m[1])*mul};
- /* ---- units: they cancel like fractions ---- */
- const SYN={year:"year",years:"year",yr:"year",yrs:"year",y:"year",annum:"year",day:"day",days:"day",d:"day",night:"day",nights:"day",hour:"hour",hours:"hour",hr:"hour",hrs:"hour",h:"hour",minute:"minute",minutes:"minute",min:"minute",mins:"minute",second:"second",seconds:"second",sec:"second",secs:"second",s:"second",week:"week",weeks:"week",wk:"week",month:"month",months:"month",mo:"month",
-  kg:"kg",kgs:"kg",kilogram:"kg",kilograms:"kg",kilo:"kg",kilos:"kg",g:"g",gram:"g",grams:"g",gr:"g",mg:"mg",tonne:"tonne",tonnes:"tonne",ton:"tonne",tons:"tonne",litre:"litre",litres:"litre",liter:"litre",liters:"litre",l:"litre",lt:"litre",ml:"ml",
-  km:"km",kms:"km",kilometre:"km",kilometres:"km",kilometer:"km",kilometers:"km",m:"m",metre:"m",metres:"m",meter:"m",meters:"m",cm:"cm",mm:"mm",
-  people:"person",persons:"person",person:"person",ppl:"person",human:"person",humans:"person",inhabitant:"person",inhabitants:"person",resident:"person",residents:"person",
-  kid:"kid",kids:"kid",child:"kid",children:"kid",elves:"elf",reindeers:"reindeer",
-  usd:"$",dollar:"$",dollars:"$","$":"$",cal:"calorie",kcal:"calorie",calories:"calorie",
-  home:"household",homes:"household",house:"household",houses:"household",household:"household",households:"household",family:"household",families:"household",
-  manoushe:"man'oushe","man'oushe":"man'oushe",manouche:"man'oushe","man'ouche":"man'oushe",manakish:"man'oushe",manaeesh:"man'oushe","mana'eesh":"man'oushe",manousheh:"man'oushe"};
- const NONE=new Set(["","-","x","×","time","times","share","ratio","fraction","percent","%","1","unit","units","each"]);
- const sing=w=>{if(SYN[w])return SYN[w];if(/(ss|us|is)$/.test(w)||w.length<4)return w;if(/ies$/.test(w))return w.slice(0,-3)+"y";if(/(s|x|z|ch|sh)es$/.test(w))return w.slice(0,-2);if(/s$/.test(w))return w.slice(0,-1);return w};
- const normTok=t=>{t=t.toLowerCase().replace(/[.]/g,"").replace(/\s+/g," ").trim();if(NONE.has(t))return null;if(SYN[t])return SYN[t];
-  if(/^(m|cm|km|mm)(\^?2|²)$/.test(t))return t.replace(/(\^?2|²)$/,"")+"²";if(/^(m|cm|km|mm)(\^?3|³)$/.test(t))return t.replace(/(\^?3|³)$/,"")+"³";
-  if(/^(sq|square) ?(m|metre|metres|meter|meters)$/.test(t))return"m²";if(/^(cubic) ?(m|metre|metres|meter|meters)$/.test(t)||t==="m3")return"m³";
-  const w=t.split(" ");w[w.length-1]=sing(w[w.length-1]);return w.join(" ")};
- const parseU=str=>{const map={};let s=String(str||"").toLowerCase().replace(/\bper\b/g,"/").replace(/\bevery\b/g,"/").replace(/\ba\b/g,"");
-  const parts=s.split("/");parts.forEach((p,i)=>{p.split(/[*·×]/).forEach(raw=>{const t=normTok(raw);if(!t)return;
-   let base=t,pw=1;const mm=/^(m|cm|km|mm)([²³])$/.exec(t);if(mm){base=mm[1];pw=mm[2]==="²"?2:3}
-   map[base]=(map[base]||0)+(i===0?pw:-pw)})});return map};
- const addU=(a,b,sign)=>{const o={...a};for(const k in b)o[k]=(o[k]||0)+sign*b[k];for(const k in o)if(!o[k])delete o[k];return o};
- const showU=mp=>{const up=[],dn=[];const pw=(k,n)=>{if(/^(m|cm|km|mm)$/.test(k)&&n===2)return k+"²";if(/^(m|cm|km|mm)$/.test(k)&&n===3)return k+"³";return n>1?k+"^"+n:k};
-  for(const k in mp){if(mp[k]>0)up.push(pw(k,mp[k]));else if(mp[k]<0)dn.push(pw(k,-mp[k]))}return(up.length?up.join(" · "):"1")+(dn.length?" / "+dn.join(" · "):"")};
- /* "ball" is accepted for "tennis ball": a short unit that is the last word of the target's unit */
- const fitTo=(mp,tg)=>{const o={};for(const k in mp){let key=k;if(!(k in tg)){const hit=Object.keys(tg).find(t=>t.endsWith(" "+k));if(hit)key=hit}o[key]=(o[key]||0)+mp[k]}for(const k in o)if(!o[k])delete o[k];return o};
- const sameU=(a,b)=>{const ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(k=>a[k]===b[k])};
- const prettyT=t=>t.split("/").map(x=>x.trim()).join(" per ");
- /* ---- scoring colours ---- */
- const sq=p=>p>=90?"🟩":p>=70?"🟨":p>=30?"🟧":"🟥";
- const verdict=p=>p>=90?"🎯 Bullseye!":p>=70?"🔥 Very close":p>=30?"👍 Right ballpark":p>0?"🤔 Same planet":"❄️ Way off";
- const off=(g,a)=>{const r=g/a;return r>=1?r:1/r};
- let T=null,cur=0,busy=false;
+ /* Daily Fermi, fermi.gg rules: 3 questions a day, one guess each, a calculator, no googling.
+    Your score is how many times off you were (1× = exact, lower is better). Your day = the average of the 3. */
+ const fmtN=v=>{if(!isFinite(v))return"?";const a=Math.abs(v);if(a>=1e15||(a>0&&a<1e-3))return v.toExponential(2).replace("e+"," × 10^").replace("e-"," × 10^-");
+  const u=[[1e12," trillion"],[1e9," billion"],[1e6," million"]];for(const [d,w] of u)if(a>=d)return(+(v/d).toPrecision(3)).toLocaleString("en-US")+w;return(+v.toPrecision(6)).toLocaleString("en-US")};
+ /* reads "5.5m", "30k", "2.4e9", "3 billion", "1,200" and also sums like "5.5m*0.7*2" */
+ function evalN(src){let s=String(src||"").toLowerCase().replace(/,/g,"").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").trim();if(!s)return NaN;
+  s=s.replace(/(\d*\.?\d+(?:e[+-]?\d+)?)\s*(trillion|billion|million|thousand|tn|bn|mn|k|m|b|t)\b/g,(x,n,w)=>"("+n+"*"+({trillion:1e12,tn:1e12,t:1e12,billion:1e9,bn:1e9,b:1e9,million:1e6,mn:1e6,m:1e6,thousand:1e3,k:1e3}[w])+")");
+  if(!/^[\d.e+\-*/() ]+$/.test(s))return NaN;
+  let i=0;const peek=()=>s[i],eat=c=>{while(s[i]===" ")i++;if(s[i]===c){i++;return true}return false};
+  const num=()=>{while(s[i]===" ")i++;const m=/^\d*\.?\d+(?:e[+-]?\d+)?/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return parseFloat(m[0])};
+  const atom=()=>{if(eat("-"))return-atom();if(eat("(")){const v=expr();if(!eat(")"))throw 0;return v}return num()};
+  const term=()=>{let v=atom();for(;;){if(eat("*"))v*=atom();else if(eat("/"))v/=atom();else return v}};
+  const expr=()=>{let v=term();for(;;){if(eat("+"))v+=term();else if(eat("-"))v-=term();else return v}};
+  try{const v=expr();while(s[i]===" ")i++;return i===s.length?v:NaN}catch(e){return NaN}}
+ const fx=x=>{x=Number(x);return x<10?x.toFixed(2).replace(/\.?0+$/,"")||"1":x<1000?(+x.toPrecision(3)).toLocaleString("en-US"):fmtN(x)};
+ const sq=x=>x==null?"⬜":x<=1.25?"🟩":x<=2?"🟨":x<=10?"🟧":"🟥";
+ const verdict=x=>x<=1.05?"🎯 Bullseye!":x<=1.25?"🔥 So close":x<=2?"👍 Nice estimate":x<=10?"🤔 Right planet":"❄️ Way off";
+ const dirTxt=d=>d==="low"?"Too low":d==="high"?"Too high":"Exact";
+ let T=null,cur=0,busy=false,P=null;/* P = a past day being replayed */
  const isMem=()=>typeof ST!=="undefined"&&!!ST.member;
  function nextIn(){const n=new Date(),b=new Date(n.toLocaleString("en-US",{timeZone:"Asia/Beirut"}));const s=Math.max(0,Math.floor((24*3600-(b.getHours()*3600+b.getMinutes()*60+b.getSeconds()))));return String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
- const doneK=k=>T&&T.mine.find(x=>x.k===k);
- const total=()=>T?T.mine.reduce((a,x)=>a+x.pts,0):0;
- function head(){const d=T?new Date(T.day+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}):"";
-  return `<div class="fm-top"><div><p class="fm-k" style="margin:0">Daily Fermi · ${esc(d)}</p><div class="fm-dots fm-tabs">${[0,1,2].map(k=>{const m=doneK(k);return `<button type="button" data-fk="${k}" class="${k===cur?"on":""}" aria-label="Question ${k+1}">${m?sq(m.pts):k+1}</button>`}).join("")}</div></div><b class="fm-score">${total()} <small>/ 300</small></b></div>`}
- async function load(){if(!isMem()){box.innerHTML=`<div class="fm-intro"><div class="fm-emoji" aria-hidden="true">🎄🧮🎅</div><h3>Daily Fermi</h3><p>Log in as a member to play today's 3 questions.</p><a class="btn primary" href="#join" data-goto="member">Join REL</a></div>`;return}
+ const G=()=>P||T;
+ const doneK=k=>G()&&G().mine.find(x=>x.k===k);
+ const avg=()=>{const m=G().mine;return m.length?m.reduce((a,x)=>a+Number(x.x||0),0)/m.length:null};
+ const dayLbl=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",Object.assign({day:"numeric",month:"short",timeZone:"UTC"},o||{}));
+ function head(){const g=G(),a=avg();
+  return `<div class="fm-top"><div><p class="fm-k" style="margin:0">${P?"Archive":"Daily Fermi"} · ${esc(dayLbl(g.day,{weekday:"short"}))}</p><div class="fm-dots fm-tabs">${[0,1,2].map(k=>{const m=doneK(k);return `<button type="button" data-fk="${k}" class="${k===cur?"on":""}" aria-label="Question ${k+1}">${m?sq(m.x):k+1}</button>`}).join("")}</div></div><b class="fm-score">${a==null?"–":fx(a)+"×"} <small>avg</small></b></div>`}
+ const wireTabs=()=>box.querySelectorAll("[data-fk]").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.fk;ask()}));
+ async function load(){P=null;if(!isMem()){box.innerHTML=`<div class="fm-intro"><div class="fm-emoji" aria-hidden="true">🧮</div><h3>Daily Fermi</h3><p>Log in as a member to play today's 3 questions.</p><a class="btn primary" href="#join" data-goto="member">Join REL</a></div>`;return}
   box.innerHTML='<p class="muted" style="text-align:center;margin:20px 0">Loading today&#39;s questions...</p>';
   try{const {data,error}=await SB.rpc("fermi_today");if(error)throw error;if(!data)throw new Error("Log in as a member to play.");T=data;T.mine=T.mine||[]}
   catch(e){box.innerHTML=`<p class="muted" style="text-align:center">${esc(typeof errText==="function"?errText(e):"Could not load today's questions.")}</p><div class="row" style="justify-content:center"><button type="button" class="btn primary" id="fmRetry">Try again</button></div>`;$("#fmRetry").addEventListener("click",load);return}
   const first=[0,1,2].find(k=>!doneK(k));if(first===undefined){finish();return}
-  if(!localStorageGet("rel-fermi-howto")){howTo(first);return}
+  if(!lsGet("rel-fermi-howto2")){howTo(first);return}
   cur=first;ask()}
- const localStorageGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
- function howTo(first){box.innerHTML=`<div class="fm-intro"><div class="fm-emoji" aria-hidden="true">🎄🧮🎅</div><h3>How to play Daily Fermi</h3>
-  <p>Nobody knows the exact answer. McKinsey, BCG and Bain ask these in interviews to see how you think.</p>
-  <div class="fm-how"><p><b>3 questions a day</b>, the same for everyone. New ones at midnight (Beirut time).</p>
-  <p><b>Build a chain of factors.</b> Each factor is a number <i>with a unit</i>, like <code>5.5m person</code>, <code>2 cup/person/day</code>.</p>
-  <p><b>Units cancel like fractions.</b> person × cup/person/day = <b>cup/day</b>. Your chain must end in the unit asked.</p>
-  <p><b>Score up to 100 per question.</b> Within 25% = 🟩, 2 times off = 🟨, 5 times off = 🟧, more = 🟥. 10 times off scores 0.</p>
-  <p>One try per question. Your points add up all month on the ${esc(GOM_MNAME)} ranking.</p></div>
-  <div class="fm-ex"><p class="fm-k">Example: cups of coffee Lebanon drinks per day</p><span>5.5m <b>person</b></span><i>×</i><span>0.7 <b>adult/person</b></span><i>×</i><span>2 <b>cup/adult/day</b></span><i>=</i><span class="ok">7.7 million <b>cup/day</b> ✅</span></div>
+ const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+ function howTo(first){box.innerHTML=`<div class="fm-intro"><div class="fm-emoji" aria-hidden="true">🧮</div><h3>How to play Daily Fermi</h3>
+  <div class="fm-how"><p><b>3 questions a day</b>, the same for everyone. New ones at midnight, Beirut time.</p>
+  <p><b>One guess each.</b> Type a single number. Use the 🧮 calculator if you want to multiply things out. No googling.</p>
+  <p><b>Your score is how far off you were.</b> Exact = 1×. Double or half the answer = 2×. Ten times off = 10×. <b>Lower is better.</b></p>
+  <p><b>Your day = the average of your 3 scores.</b> Then see the real answer, where it comes from, and the napkin math.</p></div>
   <div class="row"><button type="button" class="btn primary" id="fmGo">▶ Play today's questions</button></div></div>`;
-  $("#fmGo").addEventListener("click",()=>{try{localStorage.setItem("rel-fermi-howto","1")}catch(e){}cur=first;ask()})}
- function ask(){const q=T.qs[cur],m=doneK(cur);if(m){reveal(m);return}const tg=parseU(q.tunit);
+  $("#fmGo").addEventListener("click",()=>{try{localStorage.setItem("rel-fermi-howto2","1")}catch(e){}cur=first;ask()})}
+ /* ---- the calculator ---- */
+ function calcHTML(){const K=["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","(",")","k","m","b","+"];
+  return `<div class="fm-calc" id="fmCalc" hidden><input id="fmCx" class="fm-cx" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="5.5m × 0.7 × 2" aria-label="Calculator"><p class="fm-cr" id="fmCr">= 0</p>
+  <div class="fm-keys">${K.map(k=>`<button type="button" data-ck="${k}">${k}</button>`).join("")}<button type="button" data-ck="C" class="fm-kc">C</button><button type="button" data-ck="⌫" class="fm-kc">⌫</button><button type="button" data-ck="use" class="fm-kuse">Use this number</button></div></div>`}
+ function wireCalc(onUse){const c=$("#fmCalc"),x=$("#fmCx"),r=$("#fmCr");let v=NaN;
+  const upd=()=>{v=evalN(x.value);r.textContent=x.value.trim()?(isFinite(v)?"= "+fmtN(v):"…"):"= 0"};
+  x.addEventListener("input",upd);x.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(isFinite(v)&&v>0)onUse(v)}});
+  c.querySelectorAll("[data-ck]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.ck;
+   if(k==="C")x.value="";else if(k==="⌫")x.value=x.value.slice(0,-1);else if(k==="use"){if(isFinite(v)&&v>0)onUse(v);else toast("Type a calculation first.");return}
+   else x.value+=(/[÷×−+]/.test(k)?" "+k+" ":k);upd()}));
+  $("#fmCalcB").addEventListener("click",()=>{c.hidden=!c.hidden;if(!c.hidden&&matchMedia("(hover:hover)").matches)x.focus()})}
+ function ask(){const g=G(),q=g.qs[cur],m=doneK(cur);if(m){reveal(m);return}
   box.innerHTML=head()+`<p class="fm-k">Question ${cur+1} of 3</p><h3 class="fm-q">${esc(q.q)}</h3>
-  <p class="fm-unit">Answer in: <b>${esc(prettyT(q.tunit))}</b></p>
-  <button type="button" class="idlink fm-hintb" id="fmHintB">💡 Need a start?</button><p class="fm-hint" id="fmHint" hidden>${esc(q.hint)}</p>
-  <div class="fm-chain"><div class="fm-chead"><span>Number</span><span>Unit</span></div><div id="fmRows"></div>
-  <button type="button" class="btn sm fm-sec" id="fmAdd">+ Add factor</button></div>
-  <div class="fm-out" id="fmOut"><b class="fm-val">= ?</b></div>
-  <div class="row" style="justify-content:center"><button type="button" class="btn primary" id="fmSend" disabled>Lock it in</button></div>
-  <p class="muted small" style="text-align:center;margin:8px 0 0">Type numbers like 5.5m, 30k, 2.4e9, 1/1000 or 25%. Units like person, kg/day, cup/person/day.</p>`;
-  const rows=$("#fmRows"),out=$("#fmOut"),send=$("#fmSend");let val=null,ok=false,chain=[];
-  const calc=()=>{let v=null,u={};chain=[];rows.querySelectorAll(".fm-row").forEach((r,i)=>{const n=parseN(r.querySelector(".fm-n").value),us=r.querySelector(".fm-u").value,op=i===0?"*":r.querySelector("select").value;
-    const un=parseU(us);let nn=n;if(/%/.test(us)&&isFinite(n))nn=n*0.01;if(!isFinite(nn)||nn<=0)return;chain.push({op,v:nn,u:us.trim().slice(0,40)});
-    if(v===null){v=nn;u=un}else if(op==="/"){v=v/nn;u=addU(u,un,-1)}else{v=v*nn;u=addU(u,un,1)}});
-   u=fitTo(u,tg);val=v;ok=v!==null&&v>0&&isFinite(v)&&sameU(u,tg);
-   if(v===null){out.className="fm-out";out.innerHTML='<b class="fm-val">= ?</b><span>Start with a number and its unit.</span>';send.disabled=true;return}
-   out.className="fm-out "+(ok?"good":"bad");
-   out.innerHTML=`<b class="fm-val">= ${esc(fmtN(v))} ${esc(showU(u))}</b><span>${ok?"✅ Units match":"Units don't match yet. You need <b>"+esc(prettyT(q.tunit))+"</b>, you have <b>"+esc(showU(u))+"</b>."}</span>`;send.disabled=!ok};
-  const addRow=(focus)=>{const r=document.createElement("div");r.className="fm-row";const first=!rows.children.length;
-   r.innerHTML=`${first?'<span class="fm-first">Start</span>':'<select aria-label="Multiply or divide"><option value="*">×</option><option value="/">÷</option></select>'}<input class="fm-n" inputmode="decimal" autocomplete="off" placeholder="${first?"5.5m":"2"}" aria-label="Number"><input class="fm-u" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${first?"person":"cup/person/day"}" aria-label="Unit">${first?"":'<button type="button" class="fm-del" aria-label="Remove factor">&times;</button>'}`;
-   rows.appendChild(r);r.querySelectorAll("input,select").forEach(x=>x.addEventListener("input",calc));
-   const del=r.querySelector(".fm-del");if(del)del.addEventListener("click",()=>{r.remove();calc()});
-   r.querySelectorAll("input").forEach(x=>x.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(!send.disabled)send.click();else if(x.classList.contains("fm-u"))addRow(true)}}));
-   if(focus)r.querySelector(".fm-n").focus()};
-  addRow(false);addRow(false);addRow(false);
-  $("#fmAdd").addEventListener("click",()=>addRow(true));
-  $("#fmHintB").addEventListener("click",e=>{$("#fmHint").hidden=false;e.target.hidden=true});
-  box.querySelectorAll("[data-fk]").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.fk;ask()}));
-  send.addEventListener("click",async()=>{if(!ok||busy)return;busy=true;send.disabled=true;send.textContent="Checking...";
-   try{const {data,error}=await SB.rpc("fermi_submit",{p_k:cur,p_guess:val,p_chain:chain});if(error)throw error;
-    const m={k:cur,guess:data.guess!=null?Number(data.guess):val,pts:data.pts,answer:Number(data.answer),steps:data.steps,chain:data.status==="already"?null:chain};
-    T.mine=T.mine.filter(x=>x.k!==cur).concat([m]);busy=false;reveal(m,true);loadTop();loadDay()}
-   catch(e){busy=false;send.disabled=false;send.textContent="Lock it in";toast(typeof errText==="function"?errText(e):"Could not check. Try again.")}});
-  calc();setTimeout(()=>{const f=rows.querySelector(".fm-n");if(f&&matchMedia("(hover:hover)").matches)f.focus({preventScroll:true})},50)}
- function chainHTML(c){if(!c||!c.length)return"";return `<div class="fm-steps mine"><p class="fm-k">Your chain</p><div class="fm-mc">${c.map((f,i)=>`${i?`<i>${f.op==="/"?"÷":"×"}</i>`:""}<span>${esc(fmtN(Number(f.v)))} ${esc(f.u||"")}</span>`).join("")}</div></div>`}
- function reveal(m,fresh){const q=T.qs[m.k];cur=m.k;const g=Number(m.guess),a=Number(m.answer),has=isFinite(g)&&g>0;
+  <form class="fm-guess" id="fmForm" autocomplete="off"><label class="sr-only" for="fmIn">Your guess</label>
+  <div class="fm-gin"><input id="fmIn" inputmode="decimal" placeholder="Your guess" enterkeyhint="done"><span>${esc(q.unit||"")}</span></div>
+  <p class="fm-prev muted small" id="fmPrev">&nbsp;</p>
+  <div class="row fm-acts"><button type="button" class="btn fm-sec" id="fmCalcB">🧮 Calculator</button><button type="submit" class="btn primary" id="fmSend" disabled>Lock it in</button></div></form>
+  ${calcHTML()}
+  <p class="muted small" style="text-align:center;margin:10px 0 0">One guess. Numbers like 5.5m, 30k, 2.4e9 or 3 billion work.</p>`;
+  const inp=$("#fmIn"),prev=$("#fmPrev"),send=$("#fmSend");let val=NaN;
+  const upd=()=>{val=evalN(inp.value);const ok=isFinite(val)&&val>0;send.disabled=!ok;prev.innerHTML=inp.value.trim()?(ok?"= <b>"+esc(fmtN(val))+"</b> "+esc(q.unit||""):"Type a number bigger than 0."):"&nbsp;"};
+  inp.addEventListener("input",upd);
+  wireCalc(v=>{inp.value=String(+v.toPrecision(6));upd();$("#fmCalc").hidden=true;inp.focus()});
+  wireTabs();
+  $("#fmForm").addEventListener("submit",async e=>{e.preventDefault();if(busy||!(isFinite(val)&&val>0))return;busy=true;send.disabled=true;send.textContent="Checking...";
+   try{let m;
+    if(P){const {data,error}=await SB.rpc("fermi_past_check",{p_day:P.day,p_k:cur,p_guess:val});if(error)throw error;m=data;P.mine=P.mine.filter(x=>x.k!==cur).concat([m])}
+    else{const {data,error}=await SB.rpc("fermi_submit",{p_k:cur,p_guess:val,p_chain:null});if(error)throw error;Object.assign(T,data);T.mine=T.mine||[];m=doneK(cur);loadDay();loadTop()}
+    busy=false;reveal(m,true)}
+   catch(err){busy=false;send.disabled=false;send.textContent="Lock it in";toast(typeof errText==="function"?errText(err):"Could not check. Try again.")}});
+  setTimeout(()=>{if(matchMedia("(hover:hover)").matches)inp.focus({preventScroll:true})},50)}
+ function reveal(m,fresh){const g=G(),q=g.qs[m.k];cur=m.k;const x=Number(m.x),gs=Number(m.guess),a=Number(m.answer);
   const nxt=[0,1,2].find(k=>!doneK(k));
   box.innerHTML=head()+`<p class="fm-k">Question ${m.k+1} of 3</p><h3 class="fm-q">${esc(q.q)}</h3>
-  <div class="fm-res"><p class="fm-verdict">${sq(m.pts)} ${verdict(m.pts)}</p><b class="fm-pts">+${m.pts}</b>
-  <div class="fm-cmp"><div><span class="muted small">You said</span><b>${has?esc(fmtN(g)):"–"}</b></div><div><span class="muted small">Our estimate</span><b>${esc(fmtN(a))}</b></div></div>
-  <p class="muted small" style="margin:0 0 14px">${has?(off(g,a)<1.1?"Almost exactly right.":"You were "+(g>a?"too high":"too low")+" by ×"+(+off(g,a).toPrecision(2))+"."):""} Answer in ${esc(prettyT(q.tunit))}.</p>
-  ${chainHTML(m.chain)}
-  <div class="fm-steps"><p class="fm-k">How a consultant breaks it down</p>${String(m.steps).split(" → ").map(s=>`<span>${esc(s)}</span>`).join('<i aria-hidden="true">↓</i>')}</div>
-  <div class="row" style="justify-content:center">${nxt!==undefined?`<button type="button" class="btn primary" id="fmNext">Next question →</button>`:`<button type="button" class="btn primary" id="fmNext">See today's score</button>`}</div></div>`;
-  if(fresh&&m.pts>=90&&typeof confettiBurst==="function"){const b=box.getBoundingClientRect();confettiBurst(b.left+b.width/2,b.top+120)}
-  box.querySelectorAll("[data-fk]").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.fk;ask()}));
+  <div class="fm-res"><p class="fm-verdict">${sq(x)} ${verdict(x)}</p><b class="fm-pts">${fx(x)}×</b>
+  <p class="fm-dir ${esc(m.dir||"")}">${dirTxt(m.dir)}${m.pct!=null&&!P?` · better than ${m.pct}% of players`:""}</p>
+  <div class="fm-cmp"><div><span class="muted small">Your guess</span><b>${esc(fmtN(gs))}</b></div><div><span class="muted small">Answer</span><b>${esc(fmtN(a))}</b></div></div>
+  <p class="muted small" style="margin:0 0 14px">${esc(q.unit||"")}</p>
+  <div class="fm-steps"><p class="fm-k">The napkin math</p>${String(m.steps||"").split(" → ").map(s=>`<span>${esc(s)}</span>`).join('<i aria-hidden="true">↓</i>')}</div>
+  <p class="fm-src">Source: ${esc(m.source||"REL estimate")}</p>
+  <div class="row" style="justify-content:center"><button type="button" class="btn primary" id="fmNext">${nxt!==undefined?"Next question →":P?"See the result":"See today's score"}</button></div></div>`;
+  if(fresh&&x<=1.25&&typeof confettiBurst==="function"){const b=box.getBoundingClientRect();confettiBurst(b.left+b.width/2,b.top+120)}
+  wireTabs();
   $("#fmNext").addEventListener("click",()=>{if(nxt!==undefined){cur=nxt;ask()}else finish();box.scrollIntoView({behavior:"smooth",block:"start"})})}
  let cdT=null;
- function finish(){const tot=total(),sqs=[0,1,2].map(k=>{const m=doneK(k);return m?sq(m.pts):"⬜"}).join("");
-  const d=new Date(T.day+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-  const tt=tot>=250?"🎅 Santa's Chief Strategy Officer":tot>=200?"💼 MBB Partner":tot>=150?"📊 Senior Consultant":tot>=100?"🧮 Business Analyst":tot>=50?"🧝 Elf Intern":"☃️ Snowman (still learning)";
-  cur=0;box.innerHTML=head()+`<div class="fm-end"><p class="fm-k">Today's score</p><b class="fm-big">${tot}<small> / 300</small></b><p class="fm-sqs">${sqs}</p><h3>${tt}</h3>
-  <p class="small">Your points are added to the ${esc(GOM_MNAME)} ranking. Tap 1, 2 or 3 above to review your answers.</p>
-  <p class="fm-next">New questions in <b id="fmCd">${nextIn()}</b></p>
-  <div class="row" style="justify-content:center"><button type="button" class="btn primary" id="fmShare">Share my result</button></div></div>`;
-  box.querySelectorAll("[data-fk]").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.fk;ask()}));
-  clearInterval(cdT);cdT=setInterval(()=>{const c=$("#fmCd");if(!c){clearInterval(cdT);return}c.textContent=nextIn();if(c.textContent==="00:00:00"){clearInterval(cdT);setTimeout(load,3000)}},1000);
-  $("#fmShare").addEventListener("click",()=>{const t=`🎄 REL Daily Fermi · ${d}\n${sqs} ${tot}/300\nrelulfg.com/#/play/unicorn`;
-   if(navigator.share){navigator.share({text:t}).catch(()=>{})}else(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied. Paste it anywhere."),()=>toast(t))})}
- /* ---- rankings: today and this month ---- */
- const rowsHTML=(data,key)=>{const M=["🥇","🥈","🥉"],myN=isMem()?ST.member.rel_id:null;return data.map((r,i)=>`<tr${r.rel_id&&r.rel_id===myN?' class="lb-me"':""}><td class="n">${i<3?M[i]:i+1}</td><td><span class="lb-who">${avatar(r.full_name,r.photo_path,false,r.rel_id)}${esc(r.full_name)}${r.rel_id&&r.rel_id===myN?" (you)":""}</span></td><td class="p">${Number(r[key]).toLocaleString("en-US")}</td></tr>`).join("")};
+ function finish(){const g=G(),a=avg(),sqs=[0,1,2].map(k=>{const m=doneK(k);return m?sq(m.x):"⬜"}).join(""),d=dayLbl(g.day);
+  const tt=a<=1.5?"💼 MBB Partner":a<=2.5?"📊 Senior Consultant":a<=5?"🧮 Business Analyst":a<=20?"🎓 Summer Intern":"🧊 Back to the napkin";
+  cur=0;box.innerHTML=head()+`<div class="fm-end"><p class="fm-k">${P?"Your result for "+esc(d):"Today's score"}</p><b class="fm-big">${fx(a)}×</b><p class="fm-sqs">${sqs}</p><h3>${tt}</h3>
+  ${!P&&g.pct!=null?`<p class="fm-dir">Better than ${g.pct}% of today's players</p>`:""}
+  <p class="small">${P?"Archive days are for practice. They don't count for the ranking.":"Lower is better. Tap 1, 2 or 3 above to review your answers."}</p>
+  ${P?"":`<p class="fm-next">New questions in <b id="fmCd">${nextIn()}</b></p>`}
+  <div class="row" style="justify-content:center">${P?"":`<button type="button" class="btn primary" id="fmShare">Share my result</button>`}<button type="button" class="btn fm-sec" id="fmArch">📚 Past puzzles</button>${P?`<button type="button" class="btn primary" id="fmBack">Back to today</button>`:""}</div></div>`;
+  wireTabs();$("#fmArch").addEventListener("click",archive);if(P)$("#fmBack").addEventListener("click",load);
+  if(!P){clearInterval(cdT);cdT=setInterval(()=>{const c=$("#fmCd");if(!c){clearInterval(cdT);return}c.textContent=nextIn();if(c.textContent==="00:00:00"){clearInterval(cdT);setTimeout(load,3000)}},1000);
+   $("#fmShare").addEventListener("click",()=>{const t=`🧮 REL Daily Fermi · ${d}\n${sqs} ${fx(a)}× avg\n${[0,1,2].map(k=>{const m=doneK(k);return m?(m.dir==="low"?"⬆️":m.dir==="high"?"⬇️":"🎯")+" "+fx(m.x)+"×":""}).join("  ")}\nrelulfg.com/#/play/unicorn`;
+    if(navigator.share){navigator.share({text:t}).catch(()=>{})}else(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied. Paste it anywhere."),()=>toast(t))})}}
+ /* ---- the archive: play any past day for practice ---- */
+ async function archive(){box.innerHTML='<p class="muted" style="text-align:center;margin:20px 0">Loading past puzzles...</p>';
+  try{const {data,error}=await SB.rpc("fermi_days");if(error)throw error;
+   box.innerHTML=`<div class="fm-intro"><h3>📚 Past puzzles</h3><p class="muted small">Practice any day you missed. These don't count for the ranking.</p><div class="fm-days">${(data||[]).map(d=>`<button type="button" class="btn fm-sec" data-pd="${esc(d)}">${esc(dayLbl(d,{weekday:"short"}))}</button>`).join("")||'<p class="muted">No past days yet.</p>'}</div><div class="row" style="justify-content:center"><button type="button" class="btn primary" id="fmBack">Back to today</button></div></div>`;
+   box.querySelectorAll("[data-pd]").forEach(b=>b.addEventListener("click",()=>playPast(b.dataset.pd)));$("#fmBack").addEventListener("click",load)}
+  catch(e){toast(typeof errText==="function"?errText(e):"Could not load.");load()}}
+ async function playPast(d){try{const {data,error}=await SB.rpc("fermi_past",{p_day:d});if(error)throw error;P={day:d,qs:data.qs,mine:[]};cur=0;ask()}catch(e){toast(typeof errText==="function"?errText(e):"Could not load that day.")}}
+ /* ---- rankings: today (lowest average wins) and this month (points: 100 ÷ your score, added up) ---- */
+ const rowsHTML=(data,fmt)=>{const M=["🥇","🥈","🥉"],myN=isMem()?ST.member.rel_id:null;return data.map((r,i)=>`<tr${r.rel_id&&r.rel_id===myN?' class="lb-me"':""}><td class="n">${i<3?M[i]:i+1}</td><td><span class="lb-who">${avatar(r.full_name,r.photo_path,false,r.rel_id)}${esc(r.full_name)}${r.rel_id&&r.rel_id===myN?" (you)":""}</span></td><td class="p">${fmt(r)}</td></tr>`).join("")};
  let boardTab="day";
  async function loadTop(){const tb=$("#fermiTop");if(!tb||!SB||boardTab!=="month")return;try{const {data,error}=await SB.rpc("arcade_board",{p_game:GOM_BOARD});if(error)throw error;
-  tb.innerHTML=data&&data.length?rowsHTML(data,"best"):'<tr><td colspan="3" class="muted">No points yet this month. Be the first.</td></tr>'}catch(e){tb.innerHTML='<tr><td colspan="3" class="muted">The ranking opens soon.</td></tr>'}}
+  tb.innerHTML=data&&data.length?rowsHTML(data,r=>Number(r.best).toLocaleString("en-US")+" pts"):'<tr><td colspan="3" class="muted">No points yet this month. Be the first.</td></tr>'}catch(e){tb.innerHTML='<tr><td colspan="3" class="muted">The ranking opens soon.</td></tr>'}}
  async function loadDay(){const tb=$("#fermiTop");if(!tb||!SB||boardTab!=="day")return;if(!isMem()){tb.innerHTML='<tr><td colspan="3" class="muted">Log in to see today&#39;s ranking.</td></tr>';return}
   try{const {data,error}=await SB.rpc("fermi_day_board");if(error)throw error;
-  tb.innerHTML=data&&data.length?rowsHTML(data,"total"):'<tr><td colspan="3" class="muted">Nobody has played today yet. Be the first.</td></tr>'}catch(e){tb.innerHTML='<tr><td colspan="3" class="muted">The ranking opens soon.</td></tr>'}}
+  tb.innerHTML=data&&data.length?rowsHTML(data,r=>fx(r.avgx)+"×"):'<tr><td colspan="3" class="muted">Nobody has finished today yet. Be the first.</td></tr>'}catch(e){tb.innerHTML='<tr><td colspan="3" class="muted">The ranking opens soon.</td></tr>'}}
  document.querySelectorAll("[data-fboard]").forEach(b=>b.addEventListener("click",()=>{boardTab=b.dataset.fboard;document.querySelectorAll("[data-fboard]").forEach(x=>x.setAttribute("aria-selected",x===b));
   const tb=$("#fermiTop");if(tb)tb.innerHTML='<tr><td class="muted">Loading...</td></tr>';boardTab==="day"?loadDay():loadTop()}));
  load();loadDay();
