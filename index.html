@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-of0c+RmkC6cXHaRDuXtoqGR/Nz+5hUvAkXca8Y23P1U=' 'sha256-eoBus6YPifWEPajLDwoPMux+0nNS66U0IVUJyhfRC6s=' 'sha256-hXk+H5tRbKH5jbdzAKMM64pxlGO2yf8kRJBPuFEvqsA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-rIqy/xe0r1+WYzxCH7TbmN5aLmeD9OhEjmHi7eTpT1g=' 'sha256-eoBus6YPifWEPajLDwoPMux+0nNS66U0IVUJyhfRC6s=' 'sha256-hXk+H5tRbKH5jbdzAKMM64pxlGO2yf8kRJBPuFEvqsA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1157,6 +1157,24 @@ footer .vres.no:not(:empty),footer .vres.ok:not(:empty){background:rgba(248,246,
 .dive-fb .tier small{font-weight:600;color:var(--muted);font-size:.85rem;margin-left:6px}
 .dive-fb .tier-60{color:#6D28D9}.dive-fb .tier-85{color:#1D4ED8}.dive-fb .tier-100{color:#800020;text-shadow:0 0 12px rgba(128,0,32,.25)}
 @media (prefers-reduced-motion:reduce){.oc-bub{animation:none;display:none}}
+.oc-marks{position:absolute;inset:0}.oc-bubs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dive-wrap.imm{position:fixed;inset:0;z-index:9000;display:block;max-width:none;margin:0;background:#010409}
+html.dive-lock,html.dive-lock body{overflow:hidden}
+.dive-wrap.imm .ocean{position:absolute;inset:0;border-radius:0;min-height:0;background:none}
+.dive-wrap.imm .ocean::before{display:none}
+.dive-wrap.imm .oc-marks{inset:auto;left:0;right:0;top:0;height:800%;background:linear-gradient(180deg,#BDEBFB 0%,#5BC0EB 3%,#2E95CC 10%,#135684 30%,#0A2C48 52%,#03101F 75%,#010409 94%);transition:transform 1.4s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.dive-wrap.imm .oc-marks span{font-size:.8rem;right:12px}
+.dive-wrap.imm .oc-marks i{font-size:2.4rem;opacity:.8}
+.dive-wrap.imm .oc-diver{top:30%;left:50%;font-size:3.4rem;transition:none}
+.dive-wrap.imm .oc-bub{width:10px;height:10px}
+.imm-hud{display:none}
+.dive-wrap.imm .imm-hud{display:flex;position:absolute;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;align-items:flex-start;justify-content:space-between;z-index:3;background:linear-gradient(180deg,rgba(1,4,9,.45),transparent)}
+.imm-hud b{display:block;font:700 2.6rem/1 var(--f-display),sans-serif;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.imm-hud span{color:rgba(255,255,255,.85);font-size:.95rem}
+.imm-x{border:0;background:rgba(255,255,255,.18);color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer;backdrop-filter:blur(6px)}
+.dive-wrap.imm .dive{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;max-height:58vh;overflow:auto;background:rgba(255,253,250,.94);border-radius:22px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);z-index:4}
+.dive-wrap.imm .dive-hud{display:none}
+@media (prefers-reduced-motion:reduce){.dive-wrap.imm .oc-marks{transition:none}}
 .dive-row{font-size:1.5rem;letter-spacing:.12em;margin:0}
 .dmiss{display:grid;gap:10px}.dmiss-r{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}.dmiss-b{display:flex;flex-wrap:wrap;gap:6px}.dmiss-b .btn{padding:6px 10px}
 .clue-form{display:flex;gap:8px;margin-top:12px;max-width:440px}
@@ -2114,7 +2132,7 @@ a.win:active{transform:scale(.98)}
 <div class="row"><button type="button" class="btn primary" id="gDiveGo">Start today&#39;s dive</button><button type="button" class="btn" id="gDiveEndless" hidden>&#9854; Unlimited Dive</button><button type="button" class="btn" id="gDiveSkip" hidden>Skip (&minus;5 s)</button></div>
 </div></div></div>
 <div>
-<ul class="rules"><li><b>7 prompts a day</b>, the same for everyone. <b>25 seconds</b> each. Type any answer that fits.</li><li><b>The rarer your answer, the more you score</b>, and every point takes you 10 m deeper: &#127754; Sea Foam 10 &middot; &#128026; Seashell 15 &middot; &#128032; Reef Fish 30 &middot; &#129425; Night Squid 60 &middot; &#128011; Abyss Whale 85 &middot; &#128142; Black Pearl 100.</li><li>A perfect dive is 700 points: <b>7,000 m</b>.</li><li>Wrong answer? No penalty. Try another one while the clock runs.</li><li>No hints and no suggestions. Small typos are forgiven, so spell it the way you know it.</li><li><b>&#9854; Unlimited Dive:</b> as many 7-prompt dives as you want, from 370+ prompts. You never get a prompt you&#39;ve already seen until you&#39;ve seen them all.</li></ul>
+<ul class="rules"><li><b>7 prompts a day</b>, the same for everyone. <b>25 seconds</b> each. Type any answer that fits.</li><li><b>The rarer your answer, the more you score</b>, and every point takes you 10 m deeper: &#127754; Sea Foam 10 &middot; &#128033; Puffer 15 &middot; &#128032; Reef Fish 30 &middot; &#129425; Night Squid 60 &middot; &#128011; Abyss Whale 85 &middot; &#128142; Black Pearl 100.</li><li><b>&#128033; Puffer</b> answers sound clever, but lots of people try them, so they score less than a solid normal answer. Each prompt hides exactly <b>one &#128142; Black Pearl</b>.</li><li>A perfect dive is 700 points: <b>7,000 m</b>.</li><li>Wrong answer? No penalty. Try another one while the clock runs.</li><li>No hints and no suggestions. Small typos are forgiven, so spell it the way you know it.</li><li><b>&#9854; Unlimited Dive:</b> as many 7-prompt dives as you want, from 370+ prompts. You never get a prompt you&#39;ve already seen until you&#39;ve seen them all.</li></ul>
 <div class="qstat"><div><span class="muted small">Depth</span><br><b data-gtime="dive">0 m</b></div><div><span class="muted small">Your streak</span><br><b data-gstreak="dive">0 days</b></div><div><span class="muted small">Your best</span><br><b data-gbest="dive">&ndash;</b></div></div>
 <p class="g2-msg" data-gmsg="dive" role="status" aria-live="polite"></p>
 <div class="row"><button type="button" class="btn primary" data-gshare="dive" hidden>Copy my result</button></div>
@@ -4813,7 +4831,7 @@ const paneErr=e=>{const p=tpane();if(p)p.innerHTML=`<div class="empty"><p>${esc(
 
 /* ---- REL Dive: answers players typed that are not on our list yet. President and VP add or reject them ---- */
 async function paneDive(){loading();try{const {data,error}=await SB.rpc("dive_miss_list");if(error)throw error;const p=tpane();if(!p)return;
- const T=[[10,"🌊 10"],[15,"🐚 15"],[30,"🐠 30"],[60,"🦑 60"],[85,"🐋 85"],[100,"💎 100"]];
+ const T=[[10,"🌊 10"],[15,"🐡 15"],[30,"🐠 30"],[60,"🦑 60"],[85,"🐋 85"],[100,"💎 100"]];
  p.innerHTML=`<p class="muted" style="max-width:44em">When players type an answer that isn't on the list, it shows up here. If it's right, pick how rare it is and it's added for everyone straight away. If it's wrong, tap ✕. The most-typed answers come first.</p>`+
  (data&&data.length?`<div class="dmiss">${data.map((r,i)=>`<div class="dmiss-r" data-i="${i}"><div><p class="muted small" style="margin:0">${esc(r.q)}</p><b>${esc(r.said)}</b> <span class="muted small">typed ${r.cnt}×</span></div><div class="dmiss-b">${T.map(t=>`<button type="button" class="btn sm" data-t="${t[0]}">${t[1]}</button>`).join("")}<button type="button" class="btn sm" data-t="0" aria-label="Reject">✕</button></div></div>`).join("")}</div>`:'<div class="empty"><p>Nothing new. Players only typed answers that are already on the list.</p></div>');
  p.querySelectorAll(".dmiss-r").forEach(el=>{const r=data[+el.dataset.i];el.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",async()=>{el.querySelectorAll("button").forEach(x=>x.disabled=true);
@@ -6753,21 +6771,29 @@ const whenReady=f=>{const t=n=>{if(typeof ST!=="undefined"&&ST.ready)f();else if
     10, 15, 30, 60, 85 or 100 points. Depth = points × 10, so the deepest possible dive is 7,000 m.
     No suggestions, ever: the server forgives typos but never shows you answers before you give one. */
  const PER=7,MAX=7000;
- const TIERS={0:["⚪","Missed","Nothing this time."],10:["🌊","Sea Foam","The answer almost everyone gives."],15:["🐚","Seashell","A very common answer."],
-  30:["🐠","Reef Fish","A good answer. Some people find it."],60:["🦑","Night Squid","Rare! Few people think of this one."],85:["🐋","Abyss Whale","Very rare. Deep thinking."],100:["💎","Black Pearl","One of a kind. Almost nobody finds this."]};
+ const TIERS={0:["⚪","Missed","Nothing this time."],10:["🌊","Sea Foam","The obvious answer. Almost everyone says it."],15:["🐡","Puffer","Sounds clever, but lots of people go for it."],
+  30:["🐠","Reef Fish","A solid answer beyond the obvious."],60:["🦑","Night Squid","Rare! Uncommon but recognizable."],85:["🐋","Abyss Whale","A deep cut. Real expertise."],100:["💎","Black Pearl","The hidden gem! Each prompt has only one."]};
  const tier=p=>TIERS[p]||TIERS[0];
  const ZONES=[[0,"Sunlight zone"],[1000,"Twilight zone"],[2500,"Midnight zone"],[4500,"The Abyss"],[6000,"The Trench"]];
- const LIFE=[[350,"🐠"],[800,"🐢"],[1400,"🪼"],[2000,"🦑"],[2800,"🦈"],[3600,"🐋"],[4400,"🐡"],[5300,"🦐"],[6300,"🦀"]];
- const oc=$("#gDiveOcean"),diver=$("#gDiveDiver"),dLbl=$("#gDiveDepth"),zLbl=$("#gDiveZone");
+ const LIFE=[[150,"🐟"],[350,"🐠"],[600,"🐬"],[800,"🐢"],[1100,"🐟"],[1400,"🪼"],[1700,"🐠"],[2000,"🦑"],[2400,"🪼"],[2800,"🦈"],[3200,"🐙"],[3600,"🐋"],[4000,"🦑"],[4400,"🐡"],[4900,"🪼"],[5300,"🦐"],[5800,"🐙"],[6300,"🦀"],[6700,"🦞"]];
+ const oc=$("#gDiveOcean"),diver=$("#gDiveDiver"),dLbl=$("#gDiveDepth"),zLbl=$("#gDiveZone"),wrap=oc&&oc.closest(".dive-wrap");
+ /* full-screen dive: the whole screen becomes the ocean while you play */
+ const hud=document.createElement("div");hud.className="imm-hud";hud.innerHTML='<div><b class="imm-d">0 m</b><span class="imm-z">Sunlight zone</span></div><button type="button" class="imm-x" aria-label="Exit full screen">✕</button>';if(oc)oc.appendChild(hud);
+ let imm=false;
+ function setImm(on){if(!wrap||imm===on)return;imm=on;wrap.classList.toggle("imm",on);document.documentElement.classList.toggle("dive-lock",on);sinkTo(shown,true);if(on&&typeof inp!=="undefined"&&!form.hidden)setTimeout(()=>inp.focus(),60)}
+ hud.querySelector(".imm-x").addEventListener("click",()=>{setImm(false);root.scrollIntoView({block:"start"})});
  let shown=0,raf=0;
  function drawOcean(){if(!oc)return;const t=oc.querySelector(".oc-marks");if(!t)return;let h="";
   for(let m=1000;m<MAX;m+=1000)h+=`<span style="top:${(6+m/MAX*88).toFixed(2)}%">${m/1000}k</span>`;
   h+=LIFE.map((l,i)=>`<i style="top:${(6+l[0]/MAX*88).toFixed(2)}%;left:${i%2?62:26}%">${l[1]}</i>`).join("");
-  h+=Array.from({length:14},(_,i)=>`<b class="oc-bub" style="left:${(7+i*6.7)%92}%;animation-delay:${(i*0.83)%6}s;animation-duration:${5+i%4}s"></b>`).join("");t.innerHTML=h}
+  t.innerHTML=h;let bb=oc.querySelector(".oc-bubs");if(!bb){bb=document.createElement("div");bb.className="oc-bubs";oc.insertBefore(bb,t.nextSibling)}
+  bb.innerHTML=Array.from({length:16},(_,i)=>`<b class="oc-bub" style="left:${(7+i*6.1)%94}%;animation-delay:${(i*0.83)%6}s;animation-duration:${5+i%4}s"></b>`).join("")}
  const zoneOf=m=>ZONES.filter(z=>m>=z[0]).pop()[1];
- function sinkTo(m,instant){if(!oc)return;const pct=Math.min(95,6+m/MAX*88);diver.style.transition=instant?"none":"";diver.style.top=pct+"%";oc.style.setProperty("--dark",Math.min(1,m/6500).toFixed(3));
-  zLbl.textContent=zoneOf(m);cancelAnimationFrame(raf);const from=shown,t0=performance.now(),dur=instant?0:1400;
-  const tick=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,3);shown=Math.round(from+(m-from)*e);dLbl.textContent=shown.toLocaleString("en-US")+" m";if(k<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+ function sinkTo(m,instant){if(!oc)return;const pct=Math.min(95,6+m/MAX*88);diver.style.transition=instant?"none":"";oc.style.setProperty("--dark",Math.min(1,m/6500).toFixed(3));
+  const mk=oc.querySelector(".oc-marks");
+  if(imm){diver.style.top="";mk.style.transition=instant?"none":"";mk.style.transform=`translateY(${(0.30/8-0.06-0.88*Math.min(m,MAX)/MAX)*100}%)`}else{mk.style.transform="";diver.style.top=pct+"%"}
+  zLbl.textContent=zoneOf(m);hud.querySelector(".imm-z").textContent=zoneOf(m);cancelAnimationFrame(raf);const from=shown,t0=performance.now(),dur=instant?0:1400;
+  const tick=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,3);shown=Math.round(from+(m-from)*e);dLbl.textContent=hud.querySelector(".imm-d").textContent=shown.toLocaleString("en-US")+" m";if(k<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
   if(!instant&&m>from){oc.classList.remove("splash");void oc.offsetWidth;oc.classList.add("splash")}}
  function resetOcean(){shown=0;drawOcean();sinkTo(0,true)}
  const qEl=$("#gDiveQ"),nEl=$("#gDiveN"),form=$("#gDiveForm"),inp=$("#gDiveIn"),fb=$("#gDiveFb"),go=$("#gDiveGo"),barW=$("#gDiveBarWrap"),bar=$("#gDiveBar"),tryEl=$("#gDiveTry"),unlBtn=$("#gDiveEndless"),skipBtn=$("#gDiveSkip"),airEl=$("#gDiveAir");
@@ -6786,7 +6812,7 @@ const whenReady=f=>{const t=n=>{if(typeof ST!=="undefined"&&ST.ready)f();else if
  function wrongMsg(t,kind){inp.value="";inp.focus();tryEl.hidden=false;shake();if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
   tryEl.textContent=kind==="again"?`You already tried “${t}”.`:kind==="amb"?`“${t}” could be more than one answer. Be more specific.`:`“${t}” isn't on our list. Try another one.`}
  function idle(){clearInterval(iv);form.hidden=true;barW.hidden=true}
- function show(o){ended=false;tryEl.hidden=true;fb.hidden=true;go.hidden=true;unlBtn.hidden=true;form.hidden=false;
+ function show(o){ended=false;setImm(true);tryEl.hidden=true;fb.hidden=true;go.hidden=true;unlBtn.hidden=true;form.hidden=false;
   nEl.textContent=(mode==="unl"?"Unlimited Dive · ":"")+"Prompt "+(o.i+1)+" of "+PER;qEl.textContent=o.q;inp.value="";inp.focus();msgEl("dive").textContent="";
   timer(o.left,()=>send(inp.value,true))}
  function result(r){idle();if(mode==="unl")U=r;else{D=r;depthStat()}sinkTo(r.depth);const x=r.result,p=x.p||0,t=tier(p);
@@ -6801,7 +6827,7 @@ const whenReady=f=>{const t=n=>{if(typeof ST!=="undefined"&&ST.ready)f();else if
   catch(e){tryEl.hidden=false;tryEl.textContent=errText(e)}finally{lockForm(false)}}
  function shareText(x,label){return `🤿 REL Dive ${label}: ${(x.depth||0).toLocaleString("en-US")} m\n${row(x)}\nrelulfg.com/#/play/dive`}
  /* ---------- daily dive ---------- */
- function end(fresh){idle();go.hidden=true;depthStat();const m=(D.depth||0).toLocaleString("en-US");
+ function end(fresh){idle();setImm(false);go.hidden=true;depthStat();const m=(D.depth||0).toLocaleString("en-US");
   sinkTo(D.depth||0,!fresh);nEl.textContent="Today's dive";qEl.textContent=m+" m · "+rank(D.depth||0);
   fb.innerHTML=`<p class="dive-row">${row(D)}</p><p class="muted">Everyone got the same 7 prompts today. New ones at midnight. Want more? Unlimited Dive never runs out.</p>`;fb.hidden=false;unlBtn.hidden=false;unlBtn.textContent="♾ Unlimited Dive";
   if(!ended){ended=true;finish("dive",MAX-(D.depth||0),true,shareText(D,DAY),!fresh)}
@@ -6814,7 +6840,7 @@ const whenReady=f=>{const t=n=>{if(typeof ST!=="undefined"&&ST.ready)f();else if
   if(D.pts.length){nEl.textContent=D.pts.length+" of "+PER+" done";qEl.textContent="Keep diving";fb.innerHTML=`<p class="dive-row">${row(D)}</p>`;fb.hidden=false;go.textContent="Dive deeper ↓"}
   else{nEl.textContent="";qEl.textContent="How deep can you go today?";go.textContent="Start today's dive"}}
  /* ---------- Unlimited Dive: as many 7-prompt dives as you want, never a prompt you've already seen ---------- */
- function uEnd(){idle();const m=(U.depth||0).toLocaleString("en-US"),best=U.best||0,rec=U.depth>0&&U.depth>=best;
+ function uEnd(){idle();setImm(false);const m=(U.depth||0).toLocaleString("en-US"),best=U.best||0,rec=U.depth>0&&U.depth>=best;
   nEl.textContent="Unlimited Dive";qEl.textContent=m+" m · "+rank(U.depth||0);
   fb.innerHTML=`<p class="dive-row">${row(U)}</p><p class="tier">${rec?"🏆 Your deepest Unlimited Dive!":"Your record: "+best.toLocaleString("en-US")+" m"}</p><p class="muted">You get prompts you haven't seen before, until you've seen them all.</p>`;fb.hidden=false;
   go.hidden=!(D&&!D.finished);go.textContent="Back to today's dive";unlBtn.hidden=false;unlBtn.textContent="♾ Dive again";
