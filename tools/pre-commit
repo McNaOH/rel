@@ -1,0 +1,32 @@
+#!/bin/sh
+# Git pre-commit hook: recompute CSP script hashes for staged HTML files and
+# re-stage them, so a commit can never ship an inline script the CSP blocks.
+# Install (once, from the repo root):
+#   ln -sf ../../tools/pre-commit .git/hooks/pre-commit && chmod +x tools/pre-commit
+# Skip once (not recommended): git commit --no-verify
+set -e
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+PY=$(command -v python3 || command -v python || true)
+if [ -z "$PY" ]; then
+  echo "pre-commit: python3 not found, cannot check CSP hashes" >&2
+  exit 1
+fi
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.html' '*.htm')
+[ -z "$files" ] && exit 0
+
+# A file with unstaged edits would get those edits staged too when we re-add
+# it. Refuse instead of silently committing work the user did not stage.
+for f in $files; do
+  if ! git diff --quiet -- "$f"; then
+    echo "pre-commit: $f has unstaged changes; stage or stash them first" >&2
+    echo "            (needed so the CSP fix can be re-staged safely)" >&2
+    exit 1
+  fi
+done
+
+# shellcheck disable=SC2086
+"$PY" tools/csp_hashes.py --fix -q $files
+# shellcheck disable=SC2086
+git add -- $files

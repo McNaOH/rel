@@ -1,0 +1,21 @@
+# Fails the commit/PR if any inline <script> is missing its CSP sha256 hash
+# (that is what blanked relulfg.com on 2026-12-19). Fix locally with:
+#   python3 tools/csp_hashes.py --fix
+name: CSP hash check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  csp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check CSP script hashes
+        run: python3 tools/csp_hashes.py --check

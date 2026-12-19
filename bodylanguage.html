@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjLuy4EPIEF8OhHRjcR11xOycIJotsUDrNs4an3VJjs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ygvodjbocaakzzggphxd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Are you coming? Body Language with Elie Habib · REL</title>
 <meta name="description" content="REL workshop: Body Language with life coach Elie Habib. Thursday 17 December, 12:00 PM, Conference Room, Block D, ULFG II. Tap yes, get your ticket, earn REL points.">
 <meta name="theme-color" content="#800020">
 <meta property="og:title" content="Are you coming? Body Language with Elie Habib">
 <meta property="og:description" content="Thu 17 Dec · 12:00 PM · Block D, ULFG II. Tap yes and grab your ticket.">
 <meta property="og:image" content="https://relulfg.com/events/elie-habib.jpg">
+<meta property="og:url" content="https://relulfg.com/bodylanguage">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://relulfg.com/bodylanguage">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
@@ -126,9 +131,9 @@ input:focus{border-color:var(--burg);outline:none}
     <form id="f" novalidate>
       <label for="nm">Full name</label><input id="nm" autocomplete="name" maxlength="80" required>
       <label for="pn">WhatsApp number</label><input id="pn" type="tel" inputmode="tel" autocomplete="tel" placeholder="71 234 567" maxlength="20" required>
-      <label>Year</label><div class="chips" id="yr"></div>
+      <label id="yr-l">Year</label><div class="chips" id="yr" role="group" aria-labelledby="yr-l"></div>
       <label for="mj">Major</label><input id="mj" maxlength="80" placeholder="Mechanical, Electrical, Civil…">
-      <label>Your body language today</label><div class="chips" id="vb"></div>
+      <label id="vb-l">Your body language today</label><div class="chips" id="vb" role="group" aria-labelledby="vb-l"></div>
       <p class="err" id="ferr" aria-live="polite"></p>
       <button class="go" type="submit">Next: quick warm-up →</button>
     </form>

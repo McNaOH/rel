@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SHDLlJ/OQwxoPdGtACvAOjQwtFU7a8t8FVI7NubEDiw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ygvodjbocaakzzggphxd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ITNM1kOWjpL7op6q0Q5WLcgnECMeyS5FvYIa+qJbr9c='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ygvodjbocaakzzggphxd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
 <title>Welcome to REL · REL club</title>
 <meta name="description" content="Meet REL, the Relations, Entrepreneurship and Leadership club of the Lebanese University Faculty of Engineering. A 2-minute tour.">
 <meta name="theme-color" content="#800020">
@@ -196,7 +196,7 @@ var WORK=[
 var PERKS=[["cert","A signed certificate"],["linkedin","A LinkedIn title"],["meet","Meeting speakers and founders"],["priority","Priority at events"],["points","Points and prizes"],["lead","Real leadership experience"],["team","Being part of the team"]];
 var STEPS=["start","guess","what","join","ideas","workshops","amb","feedback","done"];
 var app=document.getElementById("app");
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function lsg(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function uuid(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();var h="0123456789abcdef",s="";for(var i=0;i<32;i++)s+=h[Math.floor(Math.random()*16)];return s.slice(0,8)+"-"+s.slice(8,12)+"-4"+s.slice(13,16)+"-a"+s.slice(17,20)+"-"+s.slice(20)}
@@ -299,7 +299,7 @@ function live(){document.body.className="live";
   '<div class="qs"><div class="qr"><img alt="QR code to relulfg.com/welcome" src="'+QR+'"></div><div class="u">relulfg.com/welcome</div><div class="t" id="tk"></div><div class="s">2-minute tour · Intro session coming soon · @relulfg</div></div></div>';
  var tips=["Would you come?","Big names or networking night?","Ambassadors: only 6 spots","What should REL do this year?","Scan. Meet REL."],ti=0;
  function tick(){var e=document.getElementById("tk");if(e)e.textContent=tips[ti++%tips.length]}
- function row(label,v,max){return '<div class="lr"><span>'+esc(label)+'</span><s><u style="width:'+(max?v/max*100:0)+'%"></u></s><em>'+v+'</em></div>'}
+ function row(label,v,max){v=+v||0;max=+max||0;return '<div class="lr"><span>'+esc(label)+'</span><s><u style="width:'+(max?Math.min(100,v/max*100):0)+'%"></u></s><em>'+v+'</em></div>'}
  function pull(){rpc("rel_welcome_live").then(function(d){if(!d)return;
   document.getElementById("lt").textContent=d.total||0;var kn=d.knew||{},kt=(kn.yes||0)+(kn.heard||0)+(kn.no||0);document.getElementById("lk").textContent=kt?Math.round((kn.no||0)/kt*100)+"%":"0%";
   document.getElementById("la").textContent=d.amb_leads||0;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wU7kW2UGN0+3Z3mD+iM61+Dc1Vwd6m4KO6Ih7kJG68I='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ygvodjbocaakzzggphxd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G3nB8zTgf8+3uyw39peXCozLiFAxSxly2bcTy32wjf8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ygvodjbocaakzzggphxd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
 <title>What's your REL type? · REL club</title>
 <meta name="description" content="Six quick questions to find your REL type: Connector, Builder or Leader. Then see what REL has for you this year.">
 <meta name="theme-color" content="#800020">
@@ -160,7 +160,7 @@ var T={
 var WANTS=[["talks","Talks with big names"],["networking","Networking sessions"],["startup","Startup program"],["competitions","Competitions"],["workshops","Skill workshops"],["abroad","Studying abroad"],["games","Games and fun events"],["social","Outings and socials"]];
 var LINKS=[["https://chat.whatsapp.com/Kph5TBt947mDEe8bfAvUQM","Join the WhatsApp community","Events and opportunities first"],["https://www.instagram.com/relulfg","Follow us on Instagram","@relulfg"],["https://www.linkedin.com/company/relulfg","Follow us on LinkedIn","Great for your profile"],["/#account","Create your REL account","Become an official member, free"]];
 var app=document.getElementById("app"),i=0,ans=[],myType=null;
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var head='<div class="top"><span>REL club · ULFG2</span><a href="/">relulfg.com</a></div>';
 
