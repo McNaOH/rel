@@ -33,7 +33,6 @@ function pass(){var P=parse($("p").value,1);return P.v===null?60:P.v}
 
 $("moreBody").innerHTML=
   '<section><h2>Aiming higher?</h2><div class="tg" id="tg"></div><p class="note">Grade you need on the final for each overall result. ✗ means not possible.</p></section>'+
-  '<section><h2>Try a final grade</h2><label for="f" class="row2"><span>Final: <b id="fv">–</b></span><span id="fr"></span></label><input id="f" type="range" min="0" max="100" step="1" value="60"><p class="note" id="fx"></p></section>'+
   '<section><h2>Class average &amp; curve</h2><div class="two"><label for="a">Class average (midterm)<input id="a" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" placeholder="–"></label><label for="p">Pass mark<input id="p" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" value="60"></label></div><p class="err" id="aErr" hidden></p><div id="cls"></div></section>';
 
 function draw(){
@@ -41,22 +40,27 @@ function draw(){
   $("err").textContent=M.err;$("err").hidden=!M.err;$("box").classList.toggle("bad",!!M.err);
   var ae=A.err||(P.err?"Pass mark: "+P.err:"");$("aErr").textContent=ae;$("aErr").hidden=!ae;
   $("a").classList.toggle("bad",!!A.err);$("p").classList.toggle("bad",!!P.err);
-  $("more").hidden=M.v===null;
+  $("more").hidden=M.v===null;$("story").hidden=M.v===null;
   var ans=$("ans");
   if(M.v===null){
     ans.innerHTML=M.err?"":'<div class="ans empty"><p>No grade yet? Try one:</p><div class="quick">'+[30,40,50,60,70].map(function(x){return'<button class="chip" type="button" data-try="'+x+'">'+x+"</button>"}).join("")+"</div></div>";
     return;
   }
-  var m=M.v,n=need(m,p),best=overall(m,100),h;
-  if(n===null)h='<div class="ans no"><p class="t">To pass you would need</p><span class="n">over 100</span><p class="s">Your best possible is '+fmt(best)+". Open “More options” to see if a curve could help.</p></div>";
-  else if(n===0)h='<div class="ans good"><p class="t">You need</p><span class="n">0</span><p class="s">You already passed. 🎉</p></div>';
-  else{var c=n<=50?"good":n>=75?"hard":"",msg=n<=50?"Very doable.":n>=90?"Very tough, but possible.":n>=75?"Hard, but you can do it.":"Doable. Keep going.";
-    h='<div class="ans '+c+'"><p class="t">You need on the final</p><span class="n">'+n+'</span><p class="s">to pass. '+msg+"</p></div>"}
-  h+='<p class="facts"><span>Best possible: <b>'+fmt(best)+'</b></span><span>Worst: <b>'+fmt(overall(m,0))+"</b></span>"+(p!==60?"<span>Pass mark: <b>"+fmt(p)+"</b></span>":"")+"</p>";
+  var m=M.v,n=need(m,p),best=overall(m,100),h,lvl;
+  if(n===null){lvl="Not possible this time";
+    h='<div class="ans no"><p class="t">To pass you would need</p><span class="n">over 100</span><p class="s">Even a perfect final gives you '+fmt(best)+'.</p><span class="lvl">'+lvl+'</span></div>';}
+  else if(n===0){lvl="Already passed";
+    h='<div class="ans"><p class="t">You need on the final</p><span class="n">0</span><p class="s">You pass whatever happens.</p><span class="lvl">'+lvl+" 🎉</span></div>";}
+  else{lvl=n<=50?"Easy":n<75?"Doable":n<90?"Hard":"Very hard";
+    h='<div class="ans"><p class="t">You need on the final</p><span class="n">'+n+'</span><p class="s">to pass with '+fmt(p)+'</p><span class="lvl">'+lvl+"</span></div>";}
+  if(n===null)h+='<div class="duo"><div class="box"><p class="k">Best possible</p><p class="v">'+fmt(best)+'</p><p class="s">with 100 on the final</p></div><div class="box pass"><p class="k">Missing</p><p class="v">'+fmt(p-best)+'</p><p class="s">points to reach '+fmt(p)+"</p></div></div>";
+  else h+='<div class="duo"><div class="box pass"><p class="k">'+(n===0?"Worst case":"Just passing")+'</p><p class="v">'+fmt(overall(m,n))+'</p><p class="s">with '+n+' on the final</p></div><div class="box"><p class="k">Best possible</p><p class="v">'+fmt(best)+'</p><p class="s">with 100 on the final</p></div></div>';
+  h+='<div class="zone"><h2>Drag to try any final grade</h2><p class="hint">'+(n===null?"No final grade reaches the pass mark.":"Everything from "+n+" up is your pass zone.")+'</p><div class="read"><span class="f">Final <b id="fv">–</b></span><span class="o">Overall <b id="fo">–</b><span class="tag" id="ft"></span></span></div><input id="f" type="range" min="0" max="100" step="1" aria-label="Final exam grade"><div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><div class="legend"><span><i style="background:#E8C9CC"></i>Fail</span><span><i style="background:#800020"></i>Pass</span></div></div>';
   ans.innerHTML=h;
+  var cut=n===null?100:n;$("f").style.setProperty("--trk",n===null?"#E8C9CC":"linear-gradient(90deg,#E8C9CC 0 "+cut+"%,#800020 "+cut+"% 100%)");
+  $("f").value=slider===null?(n===null?100:n):slider;
   var tg=[p].concat([70,80,90,100].filter(function(t){return t>p})).slice(0,4);
   $("tg").innerHTML=tg.map(function(t){var x=need(m,t);return'<div><div class="a">'+(t===p?"Pass":fmt(t))+'</div><div class="b'+(x===null?' x':'')+'">'+(x===null?"✗":x)+"</div></div>"}).join("");
-  if(slider===null)$("f").value=n===null?100:n;
   drawSlider();
   var ch="";
   if(A.v!==null){
@@ -69,11 +73,10 @@ function draw(){
   $("cls").innerHTML=ch;
 }
 function drawSlider(){
-  var M=parse($("m").value,0);if(M.v===null)return;
-  var m=M.v,f=+$("f").value,o=overall(m,f),ok=o>=pass()-EPS;
-  $("fv").textContent=f;
-  $("fr").innerHTML="Overall <b>"+fmt(o)+'</b> <span class="badge'+(ok?"":" no")+'">'+(ok?"Pass":"Fail")+"</span>";
-  $("fx").textContent=f>=m?"Your final is the better grade, so it counts 60%.":"Your midterm is the better grade, so it counts 60%.";
+  var M=parse($("m").value,0),r=$("f");if(M.v===null||!r)return;
+  var m=M.v,f=+r.value,o=overall(m,f),ok=o>=pass()-EPS;
+  $("fv").textContent=f;$("fo").textContent=fmt(o);
+  var t=$("ft");t.textContent=ok?"Pass":"Fail";t.className="tag"+(ok?"":" no");
 }
 
 document.addEventListener("input",function(e){var id=e.target.id;
@@ -89,6 +92,37 @@ $("share").addEventListener("click",function(){
   var all=text+" "+url;
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(all).then(function(){toast("Link copied. Paste it in your group chat")},function(){location.href="https://wa.me/?text="+encodeURIComponent(all)});
   else location.href="https://wa.me/?text="+encodeURIComponent(all);
+});
+
+/* story image: 1080x1920 PNG in REL colours, shared or downloaded */
+function storyImage(cb){
+  var M=parse($("m").value,0),n=M.v===null?undefined:need(M.v,pass());
+  var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
+  var FB="'Hanken Grotesk',system-ui,sans-serif",FD="'Fraunces',Georgia,serif";
+  function rr(X,Y,W,H,R,col){x.fillStyle=col;x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();x.fill()}
+  x.fillStyle="#F8F6F1";x.fillRect(0,0,1080,1920);
+  var img=new Image();img.onload=go;img.onerror=go;img.src="/grades-logo-lg.png";
+  function go(){
+    if(img.naturalWidth)x.drawImage(img,96,120,img.naturalWidth*0.75,180);
+    x.fillStyle="#800020";x.font="700 34px "+FB;x.fillText("FINALS  •  ULFG II",96,420);
+    x.fillStyle="#3A0A14";x.font="600 96px "+FD;x.fillText("What do I need",96,540);x.fillText("on the final?",96,650);
+    rr(96,740,888,680,48,"#800020");x.textAlign="center";
+    x.fillStyle="#E8C9CC";x.font="600 44px "+FB;x.fillText(n===undefined?"Find your number":n===null?"I would need":"I need",540,850);
+    x.fillStyle="#FFFFFF";x.font="800 "+(n===null?150:340)+"px "+FB;x.fillText(n===undefined?"?":n===null?"over 100":String(n),540,n===null?1150:1200);
+    x.fillStyle="#E8C9CC";x.font="600 44px "+FB;x.fillText(n===0?"I already passed":"on the final to pass",540,1330);
+    x.fillStyle="#3A0A14";x.font="700 54px "+FB;x.fillText("What do you need?",540,1580);
+    rr(250,1630,580,110,55,"#800020");x.fillStyle="#FFFFFF";x.font="800 46px "+FB;x.fillText("relulfg.com/grades",540,1702);
+    x.fillStyle="#665A5D";x.font="500 32px "+FB;x.fillText("By REL, the entrepreneurship club of ULFG II",540,1830);
+    c.toBlob(function(b){cb(b)},"image/png");
+  }
+}
+$("story").addEventListener("click",function(){
+  var btn=this;btn.disabled=true;
+  var run=function(){storyImage(function(b){btn.disabled=false;if(!b){toast("Could not make the image");return}
+    var file=null;try{file=new File([b],"my-final-grade.png",{type:"image/png"})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"What do you need on the final?"}).catch(function(){});return}
+    var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="my-final-grade.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast("Image saved. Post it on your story")})};
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run,run);else run();
 });
 
 /* start: ?m=45 from the home page wins, else the last visit */
