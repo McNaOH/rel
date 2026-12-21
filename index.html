@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-fmXnWIMFUfiVhLBqdlPVQ2Uh9+k+zHWjtQuWhqV4ZzY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-GRjR94iGZ/z2In6jTQxDM2BAQIvulRai38//24V7240=' 'sha256-a70mxwsCNhnWM/ASrUWayxfGp1zxh4a/rzRFZr4RWLM=' 'sha256-hXk+H5tRbKH5jbdzAKMM64pxlGO2yf8kRJBPuFEvqsA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-fmXnWIMFUfiVhLBqdlPVQ2Uh9+k+zHWjtQuWhqV4ZzY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-GRjR94iGZ/z2In6jTQxDM2BAQIvulRai38//24V7240=' 'sha256-a70mxwsCNhnWM/ASrUWayxfGp1zxh4a/rzRFZr4RWLM=' 'sha256-hXk+H5tRbKH5jbdzAKMM64pxlGO2yf8kRJBPuFEvqsA=' 'sha256-IL8jq7MpxOIhw2pJZI4b32ANsTSdzum392O8sUy8+zI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1019,14 +1019,21 @@ a.ptn:hover{border-color:var(--fill)}
 .seal-rot.boost{animation-duration:1.6s}
 
 
-/* ===== Grade calculator links (page lives at /grades) ===== */
+/* ===== Grade calculator links + home mini calculator (full page at /grades) ===== */
 .gc-link{max-width:620px;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--tint)}
 .gc-link h3{margin:0 0 8px}.gc-link p{margin:0 0 18px}
 .gc-band{background:var(--alt);border-bottom:1px solid var(--line)}
-.gc-band a{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;text-decoration:none;color:var(--ink);font-weight:600}
+.gc-in{display:grid;grid-template-columns:1fr minmax(260px,380px) auto;gap:14px 28px;align-items:center;padding-top:26px;padding-bottom:26px}
+.gc-head h2{font:600 1.7rem/1.1 var(--f-display),serif;margin:10px 0 0;color:var(--ink)}
 .gc-band .tag{font:700 .75rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;background:var(--fill);color:var(--on-fill);padding:4px 10px;border-radius:999px}
-.gc-band .go{margin-left:auto;color:var(--brand-ink);font-weight:700;white-space:nowrap}
-.gc-band a:hover .go{text-decoration:underline}
+.gc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#gcHome{width:100%;height:56px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:800 22px var(--f-body),sans-serif;padding:0 16px;-webkit-appearance:none;appearance:none}
+#gcHome:focus{border-color:var(--fill);outline:none}
+.gc-res{margin:8px 2px 0;font-size:.98rem;color:var(--muted);min-height:1.5em}
+.gc-res b{color:var(--brand-ink);font-size:1.35rem}
+.gc-go{color:var(--brand-ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.gc-go:hover{text-decoration:underline}
+@media (max-width:820px){.gc-in{grid-template-columns:1fr}.gc-head h2{font-size:1.45rem}}
 </style>
 <style id="rel-update-8">
 /* ===== update 8: become a member, readable messages, new games ===== */
@@ -1938,7 +1945,11 @@ a.win:active{transform:scale(.98)}
 <div class="cd" id="cd" role="timer"><div><b id="cdD">--</b><span>days</span></div><div><b id="cdH">--</b><span>hours</span></div><div><b id="cdM">--</b><span>minutes</span></div><div><b id="cdS">--</b><span>seconds</span></div></div>
 <p class="muted small" id="nxNote"></p>
 </aside></div></div></section>
-<section class="gc-band" aria-label="Grade calculator"><div class="wrap"><a href="/grades"><span class="tag">Finals</span><span>What do you need on the final to pass? Find out in 10 seconds.</span><span class="go">Grade calculator &rarr;</span></a></div></section>
+<section class="gc-band" aria-labelledby="gcHT"><div class="wrap gc-in">
+<div class="gc-head"><span class="tag">Finals</span><h2 id="gcHT">What do you need on the final?</h2></div>
+<div class="gc-form"><label for="gcHome" class="gc-sr">Your midterm grade, out of 100</label><input id="gcHome" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" placeholder="Your midterm /100"><p class="gc-res" id="gcHomeOut" aria-live="polite">Type your midterm, get your number.</p></div>
+<a class="gc-go" id="gcHomeLink" href="/grades">Full calculator &rarr;</a>
+</div></section>
 
 <section class="xsec" id="xmasSec" hidden aria-labelledby="advT"><div class="wrap">
 <div class="xsec-head"><div><p class="xk">&#127876; The REL Advent Calendar</p><h2 id="advT">24 doors. 24 founder stories.</h2><p>One door opens every day until Christmas Eve. Behind each one: a true business story from Christmas and the lesson founders can take from it.</p></div><div class="xcd" id="xcd" role="timer" aria-label="Countdown to Christmas"></div></div>
@@ -8144,6 +8155,18 @@ drawHome();drawPane();loadCount();
 /* relulfg.com/#newsletter opens the newsletter sign-up form directly */
 const nlOpen=()=>{if(typeof openJoin==="function")setTimeout(()=>{openJoin("newsletter",true);setTimeout(()=>{const p=document.getElementById("jPanel");if(p)p.scrollIntoView({behavior:"smooth",block:"start"})},500)},400)};let nlFirst="";try{nlFirst=(performance.getEntriesByType("navigation")[0]||{}).name||""}catch(e){}if(/#newsletter$/i.test(nlFirst)||/^#newsletter$/i.test(location.hash))nlOpen();addEventListener("hashchange",()=>{if(/^#newsletter$/i.test(location.hash))nlOpen()});
 let sig="";setInterval(()=>{const s=JSON.stringify([!!(typeof ST!=="undefined"&&ST.user),isMem()&&ST.member.role,typeof ST!=="undefined"&&ST.amb&&ST.amb.status,(typeof RECORDS!=="undefined"?RECORDS:[]).filter(r=>r.type==="Ambassador").length]);if(s!==sig){sig=s;drawPane()}},1200);
+})();
+</script>
+<script>/* ===== Home mini grade calculator (full version: /grades) ===== */
+(function(){var i=document.getElementById("gcHome"),o=document.getElementById("gcHomeOut"),l=document.getElementById("gcHomeLink");if(!i||!o||!l)return;
+function ov(m,f){return .6*Math.max(m,f)+.4*Math.min(m,f)}
+function need(m,t){if(ov(m,100)<t-1e-9)return null;var f=(t-.6*m)/.4;if(f>m)f=(t-.4*m)/.6;f=Math.min(100,Math.max(0,Math.ceil(f-1e-9)));while(f>0&&ov(m,f-1)>=t-1e-9)f--;while(f<100&&ov(m,f)<t-1e-9)f++;return f}
+i.addEventListener("input",function(){var s=i.value.trim().replace(",",".");l.href="/grades";
+ if(s===""){o.textContent="Type your midterm, get your number.";return}
+ if(!/^\d{1,3}(\.\d{0,2})?$/.test(s)||+s>100){o.textContent="Type a grade from 0 to 100.";return}
+ var m=+s,n=need(m,60);l.href="/grades?m="+encodeURIComponent(s);
+ o.innerHTML=n===null?"Even 100 on the final isn't enough to reach 60. Best possible: <b>"+Math.round(ov(m,100)*10)/10+"</b>":n===0?"You already passed. <b>0</b> needed on the final.":"You need <b>"+n+"</b> on the final to pass."});
+i.addEventListener("keydown",function(e){if(e.key==="Enter")i.blur()});
 })();
 </script>
 </body>
