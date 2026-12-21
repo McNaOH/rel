@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<title>What do you need on the final? · Grade calculator · REL</title>
+<meta name="description" content="Free grade calculator for Lebanese University Roumieh (ULFG2) students. Type your midterm and see the grade you need on the final to pass, with the 60/40 rule.">
+<meta name="theme-color" content="#800020">
+<link rel="canonical" href="https://relulfg.com/grades">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://relulfg.com/grades">
+<meta property="og:title" content="What do you need on the final?">
+<meta property="og:description" content="Type your midterm. Get the grade you need to pass. 10 seconds, free, made by REL for ULFG2 students.">
+<meta property="og:image" content="https://relulfg.com/grades-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#F8F6F1;--card:#FFFFFF;--ink:#1F1416;--muted:#665A5D;--fill:#800020;--line:#EBDFE1;--tint:#F6ECEE;--deep:#3A0A14;--good:#1F7A4D;--goodbg:#E1F2E8;--warn:#9A5B00;--warnbg:#FFF1DB;
+--fd:'Fraunces',Georgia,serif;--fb:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#150B0D;--card:#22141A;--ink:#F6ECEE;--muted:#C2AEB3;--fill:#E8798F;--line:#3A2229;--tint:#33171F;--deep:#0E0508;--good:#7BD88F;--goodbg:#12301C;--warn:#FFC266;--warnbg:#33240C;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--fb);-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fill);outline-offset:3px}
+.app{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.bar img{width:30px;height:30px;border-radius:8px}
+.bar .brand{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--fill);text-decoration:none}
+.bar .home{margin-left:auto;color:var(--muted);font-weight:600;font-size:15px;text-decoration:none;padding:8px}
+h1{font-family:var(--fd);font-weight:700;line-height:1.04;margin:0 0 8px;font-size:clamp(2.2rem,10vw,3rem);text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px}
+label.big{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.inrow{display:flex;align-items:center;gap:10px}
+.inrow input{flex:1;min-width:0}
+input.num{width:100%;min-height:64px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:0 18px;font:800 30px var(--fb);text-align:center;-webkit-appearance:none;appearance:none}
+input.num:focus{border-color:var(--fill);outline:none}
+input.num.bad{border-color:#C0392B}
+.out100{font-weight:700;color:var(--muted);font-size:18px;white-space:nowrap}
+.err{color:#C0392B;font-weight:600;font-size:15px;margin:8px 0 0;min-height:0}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:2px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;cursor:pointer;min-height:40px}
+.chip:active{transform:scale(.97)}
+/* result */
+.res{border-radius:22px;padding:22px 20px;margin:0 0 14px;background:var(--tint);text-align:center}
+.res .k{margin:0;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.res .v{margin:6px 0 4px;font:800 clamp(4rem,22vw,5.6rem)/1 var(--fb);color:var(--fill);font-variant-numeric:tabular-nums}
+.res .s{margin:0;font-size:18px;font-weight:600}
+.res .m{margin:8px 0 0;color:var(--muted);font-size:15px}
+.res.good{background:var(--goodbg)}.res.good .v{color:var(--good)}
+.res.hard{background:var(--warnbg)}.res.hard .v{color:var(--warn)}
+.res.no .v{font-size:clamp(2.2rem,11vw,3rem);line-height:1.1}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.pill .k{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pill .v{margin:4px 0 0;font:800 28px var(--fb);font-variant-numeric:tabular-nums}
+.pill .s{margin:0;font-size:13px;color:var(--muted)}
+h2{font-size:17px;margin:0 0 10px}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tg>div{border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.tg .t{font-size:13px;color:var(--muted);font-weight:600}
+.tg .n{font:800 22px var(--fb);font-variant-numeric:tabular-nums}
+.tg .n.x{color:var(--muted);font-weight:600}
+input[type=range]{width:100%;height:36px;accent-color:var(--fill);margin:4px 0}
+.slv{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.slv b{font-size:22px;font-variant-numeric:tabular-nums}
+.badge{font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;background:var(--goodbg);color:var(--good)}
+.badge.no{background:var(--tint);color:var(--fill)}
+.small{font-size:14px;color:var(--muted);margin:8px 0 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:0 0 14px}
+summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--fill);font-weight:600}
+details[open] summary::after{content:"−"}
+.dbody{padding:0 18px 18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two label{font-weight:600;font-size:14px}
+.two input.num{min-height:52px;font-size:22px;margin-top:6px}
+.cls{border-left:4px solid var(--fill);background:var(--tint);padding:12px 14px;border-radius:12px;margin-top:14px}
+.cls p{margin:0 0 6px}.cls p:last-child{margin:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:999px;border:2px solid var(--fill);background:var(--fill);color:#fff;font:800 17px var(--fb);text-decoration:none;cursor:pointer;padding:0 18px}
+.btn.ghost{background:transparent;color:var(--fill)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.saved{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.saved li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:4px 4px 4px 14px}
+.saved .ld{flex:1;min-width:0;text-align:left;background:none;border:0;padding:8px 0;cursor:pointer}
+.saved .nm{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saved .dt{display:block;font-size:13px;color:var(--muted)}
+.saved .nd{font:800 20px var(--fb);color:var(--fill);padding:0 6px}
+.saved .del{width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;border-radius:12px}
+.saveform{display:flex;gap:8px}
+.saveform input{flex:1;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font:500 16px var(--fb)}
+.saveform button{min-height:48px;border-radius:12px;border:0;background:var(--fill);color:#fff;font-weight:800;padding:0 18px;cursor:pointer}
+.how p{margin:0 0 10px}
+.how .f{font-weight:700;background:var(--tint);border-radius:12px;padding:10px 12px}
+.join{background:var(--deep);color:#fff;border-radius:22px;padding:22px 20px;margin-top:22px}
+.join h3{font-family:var(--fd);font-size:26px;line-height:1.1;margin:0 0 6px}
+.join p{margin:0 0 14px;color:#E8C9CC}
+.join .btn{background:#fff;color:var(--deep);border-color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;z-index:9}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+@media (max-width:360px){.tg{grid-template-columns:repeat(2,1fr)}.pills{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.res{transition:background .2s}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="bar"><a href="/" aria-label="REL home"><img src="/android-chrome-192x192.png" alt="" width="30" height="30"></a><a class="brand" href="/">REL · ULFG2</a><a class="home" href="/">relulfg.com</a></div>
+
+  <h1>What do you need on the final?</h1>
+  <p class="lead">Type your midterm. We do the math with the Roumieh 60/40 rule.</p>
+
+  <section class="card">
+    <label class="big" for="m">Your midterm grade</label>
+    <div class="inrow"><input id="m" class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="45" maxlength="5" aria-describedby="mErr"><span class="out100">/ 100</span></div>
+    <p class="err" id="mErr" role="alert"></p>
+  </section>
+
+  <div id="out" aria-live="polite"></div>
+
+  <details id="more">
+    <summary>Class average &amp; curve</summary>
+    <div class="dbody">
+      <div class="two">
+        <label for="a">Class average on the midterm<input id="a" class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="—" maxlength="5"></label>
+        <label for="p">Pass mark<input id="p" class="num" type="text" inputmode="decimal" autocomplete="off" value="60" maxlength="5"></label>
+      </div>
+      <p class="err" id="aErr" role="alert"></p>
+      <div id="cls"></div>
+    </div>
+  </details>
+
+  <details id="mine">
+    <summary>My courses <span id="cnt" class="small" style="margin:0 auto 0 8px"></span></summary>
+    <div class="dbody">
+      <div class="saveform"><input id="cn" type="text" maxlength="40" placeholder="Course name, e.g. RDM" autocomplete="off"><button type="button" id="save">Save</button></div>
+      <p class="small" id="saveHint">Save each course to see all your finals in one place. It stays on this phone only.</p>
+      <ul class="saved" id="list"></ul>
+    </div>
+  </details>
+
+  <details class="how">
+    <summary>How is it calculated?</summary>
+    <div class="dbody">
+      <p>Think of it like a team of two players: the <b>better</b> one gets more say.</p>
+      <p class="f">Overall = 60% × the higher grade + 40% × the lower grade</p>
+      <p>Example: midterm 40, final 74. Final is higher, so 0.6 × 74 + 0.4 × 40 = <b>60.4</b>. Pass.</p>
+      <p class="small">Grades are out of 100. Only the midterm and the final are counted. If your course has TP or project marks, ask your prof how they are counted. This is a helper, not an official result.</p>
+    </div>
+  </details>
+
+  <div class="row">
+    <button class="btn" type="button" id="share">Share</button>
+    <button class="btn ghost" type="button" id="reset">Clear</button>
+  </div>
+
+  <section class="join">
+    <h3>Made by REL, for ULFG2.</h3>
+    <p>The entrepreneurship club of the Faculty of Engineering, Roumieh. Games, talks, startups and a network that helps you.</p>
+    <a class="btn" href="/#join">Join REL</a>
+  </section>
+  <p class="foot">relulfg.com/grades · Good luck on your finals</p>
+</main>
+<div class="toast" id="toast" hidden></div>
+<script src="/grades.js"></script>
+</body>
+</html>
