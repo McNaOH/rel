@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-fmXnWIMFUfiVhLBqdlPVQ2Uh9+k+zHWjtQuWhqV4ZzY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-GRjR94iGZ/z2In6jTQxDM2BAQIvulRai38//24V7240=' 'sha256-a70mxwsCNhnWM/ASrUWayxfGp1zxh4a/rzRFZr4RWLM=' 'sha256-hXk+H5tRbKH5jbdzAKMM64pxlGO2yf8kRJBPuFEvqsA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bWqD0atrfcmyg2Mx2D+/5xBgF2w1g8StwtuVPaFWju0=' 'sha256-sAnW21Tdbn9rqEe7fsR98xsScf6/xc8IwbuKOQG+aZY=' 'sha256-fmXnWIMFUfiVhLBqdlPVQ2Uh9+k+zHWjtQuWhqV4ZzY=' 'sha256-YuQ3mpkZ4m8b6M2Jyj0TnIv9vINaCalNulyGA61scGA=' 'sha256-GRjR94iGZ/z2In6jTQxDM2BAQIvulRai38//24V7240=' 'sha256-a70mxwsCNhnWM/ASrUWayxfGp1zxh4a/rzRFZr4RWLM=' 'sha256-hXk+H5tRbKH5jbdzAKMM64pxlGO2yf8kRJBPuFEvqsA=' 'sha256-paJ5jKugeXSQlEOVrHNNpqi6JpLiHgTemijz4dH0qpw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ygvodjbocaakzzggphxd.supabase.co; manifest-src 'self'; connect-src https://ygvodjbocaakzzggphxd.supabase.co wss://ygvodjbocaakzzggphxd.supabase.co; form-action 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1018,6 +1018,29 @@ a.ptn:hover{border-color:var(--fill)}
 
 .seal-rot.boost{animation-duration:1.6s}
 
+
+/* ===== Grade calculator (Learn > Grade calculator) ===== */
+.gc-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 18px;max-width:720px}
+.gc-in .fld{margin:0}
+.gc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0;max-width:720px}
+.gc-card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--surface)}
+.gc-card.main{background:var(--tint);border-color:transparent}
+.gc-k{margin:0;font:600 .78rem var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gc-v{margin:6px 0 2px;font:800 2.2rem/1.1 var(--f-body);color:var(--ink)}
+.gc-card.main .gc-v{color:var(--brand-ink)}
+.gc-s{margin:0;font-size:.92rem;color:var(--muted)}
+.gc-box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px;max-width:720px}
+.gc-box h4{margin:0 0 10px;font-size:1.05rem}
+.gc-tbl{width:100%;border-collapse:collapse;font-size:.98rem}
+.gc-tbl td,.gc-tbl th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+.gc-tbl th{font-weight:600;color:var(--muted);font-size:.85rem}
+.gc-tbl tr:last-child td{border-bottom:0}
+.gc-range{width:100%;accent-color:var(--fill);margin:10px 0 4px;height:32px}
+.gc-res{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.gc-badge{font:700 .85rem var(--f-body);padding:4px 12px;border-radius:999px}
+.gc-badge.ok{background:#E3F4E8;color:#1E6B34}.gc-badge.no{background:var(--tint);color:var(--brand-ink)}
+.gc-warn{border-left:4px solid var(--fill);background:var(--tint);padding:12px 16px;border-radius:10px;margin:0 0 16px;max-width:720px}
+.gc-note{font-size:.85rem;color:var(--muted);margin:6px 0 0}
 </style>
 <style id="rel-update-8">
 /* ===== update 8: become a member, readable messages, new games ===== */
@@ -2056,6 +2079,15 @@ a.win:active{transform:scale(.98)}
 </div><div class="pane" data-pane="journal" data-label="Journal"><div id="journal"></div></div><div class="pane" data-pane="speakers" data-label="Speakers"><div id="speakers"></div></div><div class="pane" data-pane="documents" data-label="Documents"><div id="docs"></div></div><div class="pane" data-pane="glossary" data-label="Startup glossary"><p class="muted" style="max-width:38em">Short, clear definitions of the words you hear about startups, funding and the stock market.</p>
 <input id="glQ" class="search" type="search" placeholder="Search a word, like IPO or runway" aria-label="Search the glossary" autocomplete="off">
 <div class="chips" id="glCats" style="margin:16px 0"></div><div id="glList" class="gl-list"></div></div>
+<div class="pane" data-pane="grades" data-label="Grade calculator"><div class="gc">
+<p class="muted" style="max-width:40em;margin-top:0">Roumieh rule: your <b>better</b> grade (midterm or final) counts 60% and the <b>other</b> one counts 40%. Type your midterm to see what you need on the final.</p>
+<div class="gc-in">
+<label class="fld">Your midterm (out of 100)<input id="gcM" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="e.g. 45"></label>
+<label class="fld">Class average on the midterm <span class="muted">(optional)</span><input id="gcA" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="e.g. 38"></label>
+<label class="fld">Pass mark<input id="gcP" type="number" inputmode="decimal" min="1" max="100" step="1" value="60"></label>
+</div>
+<div id="gcOut" aria-live="polite"></div>
+</div></div>
 <div class="pane" data-pane="report" data-label="Annual report"><div class="empty"><p>The 2026–27 report will be published at the end of the academic year, with our events, members and results.</p><p><button class="btn small" disabled aria-disabled="true" style="opacity:.55;cursor:not-allowed">Coming at the end of the year</button></p></div></div></div></section></div>
 <div class="pg" data-pg="mobilite" hidden><section id="mobilite" class="sec"><div class="wrap">
 <div class="sec-head"><h2>International Mobility</h2><p class="mob-lead">Study part of your engineering degree abroad, most often in France, and sometimes graduate with two diplomas instead of one.</p><div class="mob-lang-wrap" id="mobLangHead"></div></div>
@@ -8133,6 +8165,73 @@ drawHome();drawPane();loadCount();
 /* relulfg.com/#newsletter opens the newsletter sign-up form directly */
 const nlOpen=()=>{if(typeof openJoin==="function")setTimeout(()=>{openJoin("newsletter",true);setTimeout(()=>{const p=document.getElementById("jPanel");if(p)p.scrollIntoView({behavior:"smooth",block:"start"})},500)},400)};let nlFirst="";try{nlFirst=(performance.getEntriesByType("navigation")[0]||{}).name||""}catch(e){}if(/#newsletter$/i.test(nlFirst)||/^#newsletter$/i.test(location.hash))nlOpen();addEventListener("hashchange",()=>{if(/^#newsletter$/i.test(location.hash))nlOpen()});
 let sig="";setInterval(()=>{const s=JSON.stringify([!!(typeof ST!=="undefined"&&ST.user),isMem()&&ST.member.role,typeof ST!=="undefined"&&ST.amb&&ST.amb.status,(typeof RECORDS!=="undefined"?RECORDS:[]).filter(r=>r.type==="Ambassador").length]);if(s!==sig){sig=s;drawPane()}},1200);
+})();
+</script>
+<script>/* ===== Grade calculator (Learn > Grade calculator) =====
+   Roumieh rule: overall = 60% of the better grade + 40% of the other one (midterm vs final). */
+(function(){
+const $=id=>document.getElementById(id);
+const num=id=>{const el=$(id);if(!el||el.value.trim()==="")return null;const v=parseFloat(el.value);return isFinite(v)?v:null};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const r1=v=>Math.round(v*10)/10;
+const fmt=v=>String(r1(v)).replace(/\.0$/,"");
+function overall(m,f){return 0.6*Math.max(m,f)+0.4*Math.min(m,f)}
+/* smallest final (whole number) so that overall >= target; null if not reachable with 100 */
+function need(m,t){
+  if(overall(m,100)<t-1e-9)return null;
+  let f=(t-0.6*m)/0.4;                 // case: final stays below the midterm
+  if(f>m)f=(t-0.4*m)/0.6;              // case: final becomes the better grade
+  f=clamp(Math.ceil(f-1e-9),0,100);
+  while(f>0&&overall(m,f-1)>=t-1e-9)f--;
+  while(f<100&&overall(m,f)<t-1e-9)f++;
+  return f;
+}
+let slider=null;
+function draw(){
+  const out=$("gcOut");if(!out)return;
+  const m0=num("gcM"),a=num("gcA");let p=num("gcP");if(p===null||p<=0||p>100)p=60;
+  if(m0===null){out.innerHTML='<p class="gc-note">Type your midterm grade to start.</p>';slider=null;return}
+  const m=clamp(m0,0,100),n=need(m,p),best=overall(m,100);
+  let h='';
+  if(a!==null&&a<40)h+=`<div class="gc-warn"><b>Hard exam:</b> the class average is ${fmt(a)}. When averages are this low, some profs curve the grades. Ask yours, and see the curve estimate below.</div>`;
+  h+='<div class="gc-cards">';
+  h+=n===null
+    ?`<div class="gc-card main"><p class="gc-k">Needed on the final</p><p class="gc-v">Not reachable</p><p class="gc-s">Even 100 on the final gives ${fmt(best)}. You need ${fmt(p)}.</p></div>`
+    :`<div class="gc-card main"><p class="gc-k">Needed on the final</p><p class="gc-v">${n}</p><p class="gc-s">${n===0?"You already passed with any final.":"to reach "+fmt(p)+" overall"}</p></div>`;
+  h+=`<div class="gc-card"><p class="gc-k">Best you can get</p><p class="gc-v">${fmt(best)}</p><p class="gc-s">if you get 100 on the final</p></div>`;
+  h+=`<div class="gc-card"><p class="gc-k">Worst case</p><p class="gc-v">${fmt(overall(m,0))}</p><p class="gc-s">if you get 0 on the final</p></div>`;
+  h+='</div>';
+  // targets
+  const tg=[...new Set([p,70,80,90])].filter(t=>t<=100).sort((x,y)=>x-y);
+  h+='<div class="gc-box"><h4>What you need for each target</h4><table class="gc-tbl"><tr><th>Overall</th><th>Needed on the final</th></tr>';
+  tg.forEach(t=>{const x=need(m,t);h+=`<tr><td>${fmt(t)}${t===p?" (pass)":""}</td><td>${x===null?'<span class="muted">Not reachable</span>':"<b>"+x+"</b>"}</td></tr>`});
+  h+='</table></div>';
+  // slider
+  const sv=slider===null?(n===null?100:n):slider;
+  h+=`<div class="gc-box"><h4>Try a final grade</h4><label for="gcF" class="muted small">Final exam: <b id="gcFv">${sv}</b></label><input id="gcF" class="gc-range" type="range" min="0" max="100" step="1" value="${sv}"><div class="gc-res" id="gcFr"></div></div>`;
+  // class average
+  if(a!==null){
+    const diff=m-a,shift=Math.max(0,p-a),mc=clamp(m+shift,0,100),nc=need(mc,p);
+    h+=`<div class="gc-box"><h4>You vs the class</h4><p style="margin:0 0 8px">Your midterm is <b>${fmt(Math.abs(diff))} points ${diff>=0?"above":"below"}</b> the class average (${fmt(a)}).${diff>=0?" You're ahead of most of the class.":""}</p>`;
+    if(shift>0)h+=`<p style="margin:0">If the prof curved the midterm so the class average becomes ${fmt(p)} (adding ${fmt(shift)} points to everyone), your midterm would be <b>${fmt(mc)}</b> and you'd need <b>${nc===null?"more than 100":nc}</b> on the final instead of ${n===null?"more than 100":n}.</p><p class="gc-note">This is only an estimate. A curve is up to your prof and is never guaranteed.</p>`;
+    else h+=`<p class="gc-note" style="margin:0">The class average is already at or above the pass mark, so a curve is unlikely.</p>`;
+    h+='</div>';
+  }
+  h+='<p class="gc-note">Grades are out of 100. This calculator only uses the midterm and the final. If your course has TP or project marks, ask your prof how they are counted.</p>';
+  out.innerHTML=h;drawSlider();
+}
+function drawSlider(){
+  const r=$("gcF"),box=$("gcFr");if(!r||!box)return;
+  const m=clamp(num("gcM")||0,0,100);let p=num("gcP");if(p===null||p<=0||p>100)p=60;
+  const f=+r.value,o=overall(m,f),ok=o>=p-1e-9;
+  $("gcFv").textContent=f;
+  box.innerHTML=`<span>Overall: <b style="font-size:1.4rem">${fmt(o)}</b></span><span class="gc-badge ${ok?"ok":"no"}">${ok?"Pass":"Below "+fmt(p)}</span><span class="gc-note" style="margin:0">${f>=m?"Final counts 60%, midterm 40%":"Midterm counts 60%, final 40%"}</span>`;
+}
+document.addEventListener("input",e=>{const id=e.target.id;
+  if(id==="gcF"){slider=+e.target.value;drawSlider();return}
+  if(id==="gcM"||id==="gcA"||id==="gcP"){slider=null;draw()}});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",draw);else draw();
+window.__relGrade={overall,need};
 })();
 </script>
 </body>
