@@ -123,7 +123,7 @@ function storyImage(cb){
   function rr(X,Y,W,H,R,col){x.fillStyle=col;x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();x.fill()}
   function wrap(t,cx,y,maxW,lh,maxL){var w=t.split(" "),line="",lines=[];for(var i=0;i<w.length;i++){var tt=line?line+" "+w[i]:w[i];if(x.measureText(tt).width>maxW&&line){lines.push(line);line=w[i]}else line=tt}if(line)lines.push(line);lines=lines.slice(0,maxL);lines.forEach(function(L,k){x.fillText(L,cx,y+k*lh)});return lines.length}
   x.fillStyle="#F8F6F1";x.fillRect(0,0,1080,1920);
-  var img=new Image();img.onload=go;img.onerror=go;img.src="/grades-logo-lg.png";
+  var img=new Image();img.onload=go;img.onerror=go;img.src="/grades-logo-lg.png?v=2";
   function go(){
     if(img.naturalWidth)x.drawImage(img,96,130,img.naturalWidth*0.8,img.naturalHeight*0.8);
     x.fillStyle="#800020";x.font="800 34px "+FB;x.fillText("MY FINALS VIBE",96,440);
