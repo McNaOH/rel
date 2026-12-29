@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjLuy4EPIEF8OhHRjcR11xOycIJotsUDrNs4an3VJjs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ygvodjbocaakzzggphxd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BjLuy4EPIEF8OhHRjcR11xOycIJotsUDrNs4an3VJjs='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://ygvodjbocaakzzggphxd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Are you coming? Body Language with Elie Habib · REL</title>
 <meta name="description" content="REL workshop: Body Language with life coach Elie Habib. Thursday 17 December, 12:00 PM, Conference Room, Block D, ULFG II. Tap yes, get your ticket, earn REL points.">
@@ -16,11 +16,18 @@
 <link rel="canonical" href="https://relulfg.com/bodylanguage">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="/fonts/Duplet-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Duplet-Extrabold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+*{font-synthesis:none}
+@font-face{font-family:Duplet;font-weight:400 500;font-style:normal;font-display:swap;src:url(/fonts/Duplet-Regular.woff2) format('woff2');unicode-range:U+0-B6,U+B8-10FFFF}
+@font-face{font-family:Duplet;font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/Duplet-Semibold.woff2) format('woff2');unicode-range:U+0-B6,U+B8-10FFFF}
+@font-face{font-family:Duplet;font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/Duplet-Bold.woff2) format('woff2');unicode-range:U+0-B6,U+B8-10FFFF}
+@font-face{font-family:Duplet;font-weight:800;font-style:normal;font-display:swap;src:url(/fonts/Duplet-Extrabold.woff2) format('woff2');unicode-range:U+0-B6,U+B8-10FFFF}
+
 /* REL event RSVP page. Burgundy + deep + sand, like the speaker posts. */
 :root{--burg:#800020;--deep:#3A0A14;--sand:#F3D9B4;--butter:#F8F6F1;--rose:#E8C9CC;--ink:#1F1416;--muted:#665A5D;
---fd:'Fraunces',Georgia,serif;--fb:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
+--fd:Duplet,system-ui,-apple-system,'Segoe UI',sans-serif;--fb:Duplet,system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{margin:0;background:var(--deep);color:#fff;font:400 17px/1.5 var(--fb);-webkit-text-size-adjust:100%;overflow-x:clip}
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
@@ -41,7 +48,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .logo img{height:60px;width:auto;display:block}
 .chip{background:var(--sand);color:var(--burg);font-weight:800;font-size:12px;letter-spacing:.14em;padding:8px 14px;border-radius:99px;text-transform:uppercase}
 .kick{position:relative;margin:34px 0 6px;color:var(--sand);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
-h1{position:relative;font-family:var(--fd);font-weight:700;font-size:clamp(44px,13vw,64px);line-height:1;margin:0;color:var(--sand);letter-spacing:-.02em}
+h1{position:relative;font-family:var(--fd);font-weight:800;font-size:clamp(44px,13vw,64px);line-height:1;margin:0;color:var(--sand);letter-spacing:-.015em}
 .sub{position:relative;margin:12px 0 0;font-size:18px;color:#fff}
 .speaker{position:relative;display:flex;align-items:center;gap:16px;margin-top:24px}
 .ph{width:92px;height:92px;border-radius:50%;border:4px solid var(--sand);background:#ddd url(/events/elie-habib.jpg) center/cover;flex:none}
@@ -70,7 +77,7 @@ h1{position:relative;font-family:var(--fd);font-weight:700;font-size:clamp(44px,
 .fact b{display:block;font-size:16px;line-height:1.2;margin-top:2px}
 .count{display:flex;justify-content:center;gap:10px;margin:22px 0 4px}
 .count div{background:var(--burg);border-radius:14px;min-width:66px;padding:10px 6px;text-align:center}
-.count b{display:block;font:700 28px/1 var(--fd);color:var(--sand);font-variant-numeric:tabular-nums}
+.count b{display:block;font:800 28px/1 var(--fd);color:var(--sand);font-variant-numeric:tabular-nums}
 .count span{font-size:11px;color:var(--rose);letter-spacing:.08em;text-transform:uppercase}
 .live{text-align:center;color:var(--rose);font-size:15px;margin:10px 0 0;min-height:24px}
 .live b{color:var(--sand);font-size:18px}
@@ -93,7 +100,7 @@ h1{position:relative;font-family:var(--fd);font-weight:700;font-size:clamp(44px,
 <style>
 .card{position:relative;background:var(--butter);color:var(--ink);border-radius:26px;padding:26px 22px;margin:26px 0 22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:no-preference){.card{animation:rise .45s ease}@keyframes rise{from{opacity:0;transform:translateY(16px)}}}
-.card h2{font:700 clamp(30px,9vw,40px)/1.05 var(--fd);margin:0 0 6px;color:var(--burg);text-wrap:balance}
+.card h2{font:800 clamp(30px,9vw,40px)/1.05 var(--fd);margin:0 0 6px;color:var(--burg);text-wrap:balance}
 .card p.l{color:var(--muted);margin:0 0 18px}
 .ask{display:grid;gap:12px;position:relative;min-height:150px}
 .yes{background:var(--burg);color:#fff;border:0;border-radius:18px;padding:20px;font-size:21px;font-weight:800;box-shadow:0 8px 0 var(--deep)}
@@ -140,7 +147,7 @@ input:focus{border-color:var(--burg);outline:none}
   </section>
 
 <style>
-.q{font:700 22px/1.25 var(--fd);color:var(--ink);margin:4px 0 14px}
+.q{font:800 22px/1.25 var(--fd);color:var(--ink);margin:4px 0 14px}
 .opts{display:grid;gap:10px}
 .opts button{text-align:left;border:2px solid #E3D6D8;background:#fff;border-radius:14px;padding:14px 16px;font-weight:600;color:var(--ink);min-height:52px;transition:transform .15s}
 .opts button.ok{background:#E1F2E8;border-color:#1F7A4D}.opts button.bad{background:#FBE7E9;border-color:#b3261e}
@@ -164,7 +171,7 @@ input:focus{border-color:var(--burg);outline:none}
 .ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:28px;height:28px;border-radius:50%;background:var(--butter)}
 .ticket::before{left:-14px}.ticket::after{right:-14px}
 .ticket .t1{font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;color:var(--burg)}
-.ticket .t2{font:700 28px/1.1 var(--fd);margin:6px 0 2px}
+.ticket .t2{font:800 28px/1.1 var(--fd);margin:6px 0 2px}
 .ticket .t3{font-size:15px}
 .ticket hr{border:0;border-top:2px dashed rgba(58,10,20,.3);margin:16px 0 12px}
 .ticket .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
@@ -210,7 +217,7 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 footer{text-align:center;color:var(--rose);font-size:13px;padding:10px 0 calc(28px + env(safe-area-inset-bottom,0px))}
 </style>
   <section class="adm" id="adm" hidden>
-    <h2 style="font:700 24px var(--fd);color:var(--burg);margin:0 0 4px">Who's coming (admin)</h2>
+    <h2 style="font:800 24px var(--fd);color:var(--burg);margin:0 0 4px">Who's coming (admin)</h2>
     <p id="admc" style="margin:0 0 10px;color:var(--muted)"></p>
     <div class="acts" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><button class="a1" id="cpn">Copy numbers</button><button class="a2" id="cpc">Copy as table</button></div>
     <div class="scroll"><table><thead><tr><th>#</th><th>Name</th><th>WhatsApp</th><th>Year</th><th>Major</th><th>Member</th></tr></thead><tbody id="admt"></tbody></table></div>

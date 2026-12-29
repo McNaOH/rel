@@ -3,17 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ITNM1kOWjpL7op6q0Q5WLcgnECMeyS5FvYIa+qJbr9c='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ygvodjbocaakzzggphxd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ITNM1kOWjpL7op6q0Q5WLcgnECMeyS5FvYIa+qJbr9c='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://ygvodjbocaakzzggphxd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
 <title>Welcome to REL · REL club</title>
 <meta name="description" content="Meet REL, the Relations, Entrepreneurship and Leadership club of the Lebanese University Faculty of Engineering. A 2-minute tour.">
 <meta name="theme-color" content="#800020">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preload" href="/fonts/Duplet-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Duplet-Extrabold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+*{font-synthesis:none}
+@font-face{font-family:Duplet;font-weight:400 500;font-style:normal;font-display:swap;src:url(/fonts/Duplet-Regular.woff2) format('woff2');unicode-range:U+0-B6,U+B8-10FFFF}
+@font-face{font-family:Duplet;font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/Duplet-Semibold.woff2) format('woff2');unicode-range:U+0-B6,U+B8-10FFFF}
+@font-face{font-family:Duplet;font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/Duplet-Bold.woff2) format('woff2');unicode-range:U+0-B6,U+B8-10FFFF}
+@font-face{font-family:Duplet;font-weight:800;font-style:normal;font-display:swap;src:url(/fonts/Duplet-Extrabold.woff2) format('woff2');unicode-range:U+0-B6,U+B8-10FFFF}
+
 :root{--bg:#F8F6F1;--card:#FFFFFF;--ink:#1F1416;--muted:#665A5D;--fill:#800020;--line:#EBDFE1;--tint:#F6ECEE;--deep:#3A0A14;--pink:#E8C9CC;--good:#1F7A4D;--goodbg:#E1F2E8;
---fd:'Fraunces',Georgia,serif;--fb:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
+--fd:Duplet,system-ui,-apple-system,'Segoe UI',sans-serif;--fb:Duplet,system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--fb);-webkit-text-size-adjust:100%}
@@ -29,7 +36,7 @@ a{color:inherit}
 .view{flex:1;display:flex;flex-direction:column}
 @media (prefers-reduced-motion:no-preference){.view{animation:in .25s ease}@keyframes in{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}}
 .k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fill)}
-h1,h2{font-family:var(--fd);font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
+h1,h2{font-family:var(--fd);font-weight:800;line-height:1.06;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.4rem,11vw,3.2rem);margin:8px 0 12px}
 h2{font-size:clamp(1.8rem,8vw,2.3rem);margin:8px 0 10px}
 .lead{color:var(--muted);font-size:18px;margin:0 0 20px}
@@ -50,12 +57,12 @@ h2{font-size:clamp(1.8rem,8vw,2.3rem);margin:8px 0 10px}
 .stack .card b{display:block;color:var(--fill);font-size:18px}
 .stack .card span{color:var(--muted);font-size:15.5px}
 .reveal{background:var(--fill);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:16px}
-.reveal .big{font:700 clamp(1.7rem,7.5vw,2.1rem)/1.15 var(--fd)}
+.reveal .big{font:800 clamp(1.7rem,7.5vw,2.1rem)/1.15 var(--fd)}
 .reveal .big u{text-decoration:none;color:var(--pink)}
 .reveal p{margin:10px 0 0;color:#F6E4E7}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
 .stats div{background:var(--tint);border-radius:14px;padding:10px}
-.stats b{display:block;font:700 22px var(--fd);color:var(--fill)}
+.stats b{display:block;font:800 22px var(--fd);color:var(--fill)}
 .stats span{font-size:12.5px;color:var(--muted);line-height:1.25;display:block}
 .steps{display:grid;gap:10px;margin-bottom:12px}
 .step{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 14px;text-decoration:none;font-weight:600}
@@ -70,7 +77,7 @@ h2{font-size:clamp(1.8rem,8vw,2.3rem);margin:8px 0 10px}
 .pbar i.ok{background:var(--good)}
 .idea{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 18px;margin-bottom:14px}
 .idea .ic{font-size:40px;line-height:1}
-.idea h3{font:700 23px/1.2 var(--fd);margin:10px 0 6px}
+.idea h3{font:800 23px/1.2 var(--fd);margin:10px 0 6px}
 .idea p{margin:0;color:var(--muted)}
 .react{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .react button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 4px;font:700 15px var(--fb);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -101,7 +108,7 @@ textarea{min-height:96px;resize:vertical}
 .wsg .chips{margin-bottom:14px}
 .crown{position:relative;background:linear-gradient(160deg,#4A0D1B,#2A060E);color:#fff;border-radius:24px;padding:24px 18px 20px;margin-bottom:16px;overflow:hidden;border:1px solid #C9A24A}
 .crown:before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.45);border-radius:19px;pointer-events:none}
-.crest{width:58px;height:58px;border-radius:50%;border:2px solid #C9A24A;color:#E7C978;display:grid;place-items:center;font:700 22px var(--fd);margin-bottom:12px;background:rgba(201,162,74,.08)}
+.crest{width:58px;height:58px;border-radius:50%;border:2px solid #C9A24A;color:#E7C978;display:grid;place-items:center;font:800 22px var(--fd);margin-bottom:12px;background:rgba(201,162,74,.08)}
 .crown .ck{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#E7C978}
 .crown h2{color:#fff;font-size:clamp(2rem,9vw,2.5rem);margin:8px 0 8px}
 .crown p{margin:0;color:#EBD5D9;font-size:15.5px}
@@ -113,7 +120,7 @@ textarea{min-height:96px;resize:vertical}
 .perks2 div.gold{border:2px solid #C9A24A;background:#FBF5E6}
 .btn.gold{background:linear-gradient(135deg,#B8892F,#E2C06A);border-color:#C9A24A;color:#2A060E}
 .amb{background:var(--deep);color:#fff;border-radius:22px;padding:18px}
-.amb h3{font:700 22px var(--fd);margin:0 0 6px}
+.amb h3{font:800 22px var(--fd);margin:0 0 6px}
 .amb p{margin:0 0 12px;color:#EBD5D9;font-size:15.5px}
 .amb input{background:#fff}
 .stars{display:flex;gap:8px;margin-bottom:18px}
@@ -122,7 +129,7 @@ textarea{min-height:96px;resize:vertical}
 .stars-l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:-12px 0 18px}
 .intro{background:var(--deep);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:14px}
 .intro .kk{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
-.intro h3{font:600 26px var(--fd);margin:6px 0 6px}
+.intro h3{font:800 26px var(--fd);margin:6px 0 6px}
 .intro p{margin:0 0 14px;color:#EBD5D9}
 .ok{background:var(--goodbg);color:var(--good);border-radius:14px;padding:12px 14px;font-weight:700;text-align:center;margin-bottom:14px}
 .explore{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
@@ -141,13 +148,13 @@ body.live{background:var(--fill);color:#fff;overflow:hidden}
 .lr em{font-style:normal;font-weight:700;text-align:right}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;margin-top:1vh}
 .kp div{background:rgba(255,255,255,.1);border-radius:1.2vw;padding:1.4vh 1.2vw}
-.kp b{display:block;font:700 3vw var(--fd)}
+.kp b{display:block;font:800 3vw var(--fd)}
 .kp span{font-size:1.15vw;color:var(--pink)}
 .qs{display:flex;flex-direction:column;align-items:center;gap:1.6vh;text-align:center}
 .qs .qr{background:#fff;border-radius:2vw;padding:1.8vw}
 .qs img{width:25vw;height:25vw;display:block;image-rendering:pixelated}
 .qs .u{font-size:2.1vw;font-weight:700}
-.qs .t{font:600 1.9vw var(--fd);min-height:2.8vw}
+.qs .t{font:800 1.9vw var(--fd);min-height:2.8vw}
 .qs .s{font-size:1.4vw;color:var(--pink)}
 </style>
 </head>

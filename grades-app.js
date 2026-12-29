@@ -119,7 +119,7 @@ function shareLink(){
 }
 function storyImage(cb){
   var v=vibe()||{t:"Finals season",l:"What do you need on the final?",n:undefined},n=v.n,c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
-  var FB="'Hanken Grotesk',system-ui,sans-serif",FD="'Fraunces',Georgia,serif";
+  var FB="Duplet,system-ui,sans-serif",FD="Duplet,sans-serif";
   function rr(X,Y,W,H,R,col){x.fillStyle=col;x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();x.fill()}
   function wrap(t,cx,y,maxW,lh,maxL){var w=t.split(" "),line="",lines=[];for(var i=0;i<w.length;i++){var tt=line?line+" "+w[i]:w[i];if(x.measureText(tt).width>maxW&&line){lines.push(line);line=w[i]}else line=tt}if(line)lines.push(line);lines=lines.slice(0,maxL);lines.forEach(function(L,k){x.fillText(L,cx,y+k*lh)});return lines.length}
   x.fillStyle="#F8F6F1";x.fillRect(0,0,1080,1920);
@@ -127,16 +127,16 @@ function storyImage(cb){
   function go(){
     if(img.naturalWidth)x.drawImage(img,96,130,img.naturalWidth*0.8,img.naturalHeight*0.8);
     x.fillStyle="#800020";x.font="800 34px "+FB;x.fillText("MY FINALS VIBE",96,440);
-    x.fillStyle="#3A0A14";x.font="600 118px "+FD;wrap(v.t,96,560,888,120,2);
+    x.fillStyle="#3A0A14";x.font="800 118px "+FD;wrap(v.t,96,560,888,120,2);
     var top=v.t.length>16?800:690;
     rr(96,top,888,800,56,"#800020");
     x.save();x.beginPath();x.rect(96,top,888,800);x.clip();x.strokeStyle="rgba(232,201,204,.22)";x.lineWidth=3;x.beginPath();x.arc(930,top+40,200,0,Math.PI*2);x.stroke();x.restore();
     x.textAlign="center";x.fillStyle="#E8C9CC";x.font="800 34px "+FB;x.fillText(n===null?"I WOULD NEED":"I NEED",540,top+100);
-    x.fillStyle="#FFFFFF";x.font="600 "+(n===null?190:330)+"px "+FD;x.fillText(n===null?"100+":n===undefined?"?":String(n),540,top+(n===null?330:390));
+    x.fillStyle="#FFFFFF";x.font="800 "+(n===null?190:330)+"px "+FD;x.fillText(n===null?"100+":n===undefined?"?":String(n),540,top+(n===null?330:390));
     x.fillStyle="#E8C9CC";x.font="600 40px "+FB;x.fillText("on the final to pass",540,top+460);
     x.fillStyle="rgba(232,201,204,.35)";x.fillRect(300,top+510,480,2);
-    x.fillStyle="#FFFFFF";x.font="italic 500 50px "+FD;wrap("“"+v.l+"”",540,top+600,760,64,3);
-    x.fillStyle="#3A0A14";x.font="600 62px "+FD;x.fillText("What do you need?",540,1665);
+    x.fillStyle="#FFFFFF";x.font="800 50px "+FD;wrap("“"+v.l+"”",540,top+600,760,64,3);
+    x.fillStyle="#3A0A14";x.font="800 62px "+FD;x.fillText("What do you need?",540,1665);
     rr(240,1705,600,108,54,"#3A0A14");x.fillStyle="#FFFFFF";x.font="800 46px "+FB;x.fillText("relulfg.com/grades",540,1774);
     x.fillStyle="#665A5D";x.font="500 28px "+FB;x.fillText("By REL, the entrepreneurship club of ULFG II",540,1868);
     c.toBlob(function(b){cb(b)},"image/png");
